@@ -30,6 +30,7 @@ from pathlib import Path
 
 import cards
 import liturgia
+import narracao
 from instagram import Instagram
 
 RAIZ = Path(__file__).parent
@@ -38,6 +39,7 @@ ESTADO = RAIZ / "estado" / "publicados.json"
 SECOES = ["leitura1", "leitura2", "evangelho"]
 BRASILIA = timezone(timedelta(hours=-3))  # sem horário de verão desde 2019
 LIMITE_LEGENDA = 2200
+REELS = os.environ.get("PUBLICAR_REELS", "1") != "0"   # além do carrossel, publica um Reels narrado
 
 HASHTAGS = {
     "evangelho": "#evangelhododia #evangelho #palavradodia #liturgiadiaria #catolicos",
@@ -168,7 +170,10 @@ def cmd_ciclo(args) -> int:
     falhas = 0
     for secao in (SECOES if args.secao == "todas" else [args.secao]):
         chave = f"{lit.data.isoformat()}/{secao}"
-        if chave in estado:
+        chave_reels = f"{chave}/reels"
+        falta_carrossel = chave not in estado
+        falta_reels = REELS and chave_reels not in estado
+        if not falta_carrossel and not falta_reels:
             print(f"[{secao}] já publicado: {estado[chave].get('link')}")
             continue
         r = gerar_secao(lit, secao)
@@ -176,21 +181,37 @@ def cmd_ciclo(args) -> int:
             print(f"[{secao}] não há nesta data")
             continue
         arquivos, texto = r
+        leit = lit.secao(secao)
+        video = None
+        if falta_reels:
+            try:
+                video = narracao.montar_reels(leit, arquivos, arquivos[0].parent / "reels.mp4")
+            except Exception as e:
+                print(f"[{secao}] ERRO ao montar o Reels: {e}", file=sys.stderr)
+                falhas += 1
         if args.simular:
-            print(f"[{secao}] SIMULAÇÃO: {len(arquivos)} cards, legenda com {len(texto)} caracteres")
+            print(f"[{secao}] SIMULAÇÃO: {len(arquivos)} cards, legenda com {len(texto)} caracteres"
+                  + (f", Reels em {video}" if video else ""))
             continue
-        try:
-            urls = hospedar(arquivos)
-            media_id = ig.publicar_carrossel(urls, texto)
-            link = ig.link(media_id)
-        except Exception as e:  # segue para a próxima seção; o Actions marca falha no fim
-            print(f"[{secao}] ERRO: {e}", file=sys.stderr)
-            falhas += 1
-            continue
-        estado[chave] = {"media_id": media_id, "link": link,
-                         "em": datetime.now(BRASILIA).isoformat(timespec="seconds")}
-        gravar_estado(estado)
-        print(f"[{secao}] publicado: {link}")
+        agora = lambda: datetime.now(BRASILIA).isoformat(timespec="seconds")
+        if falta_carrossel:
+            try:
+                media_id = ig.publicar_carrossel(hospedar(arquivos), texto)
+                estado[chave] = {"media_id": media_id, "link": ig.link(media_id), "em": agora()}
+                gravar_estado(estado)
+                print(f"[{secao}] carrossel publicado: {estado[chave]['link']}")
+            except Exception as e:  # segue adiante; o Actions marca falha no fim
+                print(f"[{secao}] ERRO no carrossel: {e}", file=sys.stderr)
+                falhas += 1
+        if video:
+            try:
+                media_id = ig.publicar_reels(video, texto)
+                estado[chave_reels] = {"media_id": media_id, "link": ig.link(media_id), "em": agora()}
+                gravar_estado(estado)
+                print(f"[{secao}] Reels publicado: {estado[chave_reels]['link']}")
+            except Exception as e:
+                print(f"[{secao}] ERRO no Reels: {e}", file=sys.stderr)
+                falhas += 1
     return 1 if falhas else 0
 
 

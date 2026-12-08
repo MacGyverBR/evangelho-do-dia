@@ -5,6 +5,7 @@ facilitar a troca do visual depois.
 """
 from __future__ import annotations
 
+import random
 from dataclasses import dataclass
 from datetime import date
 from pathlib import Path
@@ -18,7 +19,7 @@ PASTA_FONTES = Path(__file__).parent / "fontes"
 TEMA = {
     "largura": 1080,
     "altura": 1350,
-    "margem": 96,
+    "margem": 84,
     "fundo": (28, 37, 61),          # azul-noite
     "fundo_capa": (20, 27, 46),
     "texto": (245, 239, 224),       # creme
@@ -28,11 +29,14 @@ TEMA = {
     "fonte_negrito": "CrimsonText-Bold.ttf",
     "fonte_semi": "CrimsonText-SemiBold.ttf",
     "fonte_italico": "CrimsonText-Italic.ttf",
-    "corpo_max": 64,
-    "corpo_min": 30,
+    "corpo_max": 76,
+    "corpo_min": 36,
     "entrelinha": 1.32,
     "perfil": "@evangelhododiabrasil",
     "paleta": "noite",              # "noite", "pergaminho" ou "liturgico" (cor do tempo litúrgico)
+    "fundo_imagem": None,           # nome em fundos/ (ex.: "raios") para os cards de versículo; None = cor lisa
+    "fundo_capa_imagem": None,      # idem para capa e encerramento
+    "fundos_sorteio": ["luz", "raios", "linho", "cruz"],  # sorteia 1 por post (vazio = usa os dois acima)
     "max_itens": 10,                # limite de itens por carrossel na API
 }
 
@@ -79,6 +83,14 @@ MESES = ["janeiro", "fevereiro", "março", "abril", "maio", "junho", "julho",
 
 def _fonte(nome: str, tamanho: int) -> ImageFont.FreeTypeFont:
     return ImageFont.truetype(str(PASTA_FONTES / TEMA[nome]), tamanho)
+
+
+def _tela(capa: bool) -> Image.Image:
+    nome = TEMA["fundo_capa_imagem"] if capa else TEMA["fundo_imagem"]
+    if nome:
+        caminho = Path(__file__).parent / "fundos" / f"{nome}.jpg"
+        return Image.open(caminho).convert("RGB").resize((TEMA["largura"], TEMA["altura"]))
+    return Image.new("RGB", (TEMA["largura"], TEMA["altura"]), TEMA["fundo_capa" if capa else "fundo"])
 
 
 def data_extenso(d: date) -> str:
@@ -209,16 +221,16 @@ def _espacado(texto: str) -> str:
 
 def _rodape(draw, indice: int, total: int):
     W, H, m = TEMA["largura"], TEMA["altura"], TEMA["margem"]
-    f = _fonte("fonte", 30)
+    f = _fonte("fonte", 32)
     draw.text((m, H - 64), TEMA["perfil"], font=f, fill=TEMA["suave"], anchor="ls")
     draw.text((W - m, H - 64), f"{indice}/{total}", font=f, fill=TEMA["suave"], anchor="rs")
 
 
 def _cabecalho(draw, titulo_secao: str, citacao: str):
     W, m = TEMA["largura"], TEMA["margem"]
-    draw.text((m, 120), _espacado(titulo_secao), font=_fonte("fonte_semi", 28),
+    draw.text((m, 120), _espacado(titulo_secao), font=_fonte("fonte_semi", 32),
               fill=TEMA["destaque"], anchor="ls")
-    draw.text((W - m, 120), citacao, font=_fonte("fonte_italico", 30),
+    draw.text((W - m, 120), citacao, font=_fonte("fonte_italico", 34),
               fill=TEMA["suave"], anchor="rs")
     draw.line((m, 150, W - m, 150), fill=TEMA["destaque"], width=2)
 
@@ -232,6 +244,10 @@ def titulo_secao(leitura: Leitura) -> str:
 def gerar(leitura: Leitura, dia: date, indicacao: str, pasta: Path) -> list[Path]:
     pasta.mkdir(parents=True, exist_ok=True)
     usar_paleta(tempo_liturgico(indicacao) if TEMA["paleta"] == "liturgico" else TEMA["paleta"])
+    if TEMA["fundos_sorteio"]:
+        # sorteio fixo por data+seção: se o envio for repetido, o fundo é o mesmo
+        escolha = random.Random(f"{dia.isoformat()}/{leitura.rotulo}").choice(TEMA["fundos_sorteio"])
+        TEMA["fundo_imagem"] = TEMA["fundo_capa_imagem"] = escolha
     W, H, m = TEMA["largura"], TEMA["altura"], TEMA["margem"]
     grupos = agrupar(leitura.versiculos, TEMA["max_itens"] - 2)
     total = len(grupos) + 2
@@ -244,7 +260,7 @@ def gerar(leitura: Leitura, dia: date, indicacao: str, pasta: Path) -> list[Path
         arquivos.append(caminho)
 
     # capa
-    img = Image.new("RGB", (W, H), TEMA["fundo_capa"])
+    img = _tela(capa=True)
     d = ImageDraw.Draw(img)
     d.rectangle((40, 40, W - 40, H - 40), outline=TEMA["destaque"], width=2)
     y = 330
@@ -262,7 +278,7 @@ def gerar(leitura: Leitura, dia: date, indicacao: str, pasta: Path) -> list[Path
 
     # versículos
     for i, grupo in enumerate(grupos, start=2):
-        img = Image.new("RGB", (W, H), TEMA["fundo"])
+        img = _tela(capa=False)
         d = ImageDraw.Draw(img)
         _cabecalho(d, secao, leitura.citacao)
         _desenhar_bloco(d, grupo, (m, 200, W - m, H - 140))
@@ -270,7 +286,7 @@ def gerar(leitura: Leitura, dia: date, indicacao: str, pasta: Path) -> list[Path
         salvar(img, i)
 
     # encerramento
-    img = Image.new("RGB", (W, H), TEMA["fundo_capa"])
+    img = _tela(capa=True)
     d = ImageDraw.Draw(img)
     d.rectangle((40, 40, W - 40, H - 40), outline=TEMA["destaque"], width=2)
     if leitura.rotulo == "Evangelho":

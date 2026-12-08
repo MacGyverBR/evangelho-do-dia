@@ -45,6 +45,19 @@ jobs:
 
       - run: pip install -r requirements.txt
 
+      - name: Voz da narração (Piper, pt-BR Faber)
+        uses: actions/cache@v4
+        with:
+          path: vozes
+          key: piper-pt_BR-faber-medium
+
+      - name: Baixar voz se faltar
+        run: |
+          mkdir -p vozes
+          B=https://huggingface.co/rhasspy/piper-voices/resolve/main/pt/pt_BR/faber/medium
+          [ -f vozes/pt_BR-faber-medium.onnx ] || curl -fsSL -o vozes/pt_BR-faber-medium.onnx "$B/pt_BR-faber-medium.onnx"
+          [ -f vozes/pt_BR-faber-medium.onnx.json ] || curl -fsSL -o vozes/pt_BR-faber-medium.onnx.json "$B/pt_BR-faber-medium.onnx.json"
+
       - name: Escolher seção
         id: plano
         run: |

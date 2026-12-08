@@ -87,5 +87,26 @@ class Instagram:
         pub = self._req("POST", f"{self.user_id}/media_publish", creation_id=r["id"])
         return pub["id"]
 
+    def publicar_reels(self, video, legenda: str) -> str:
+        """Envia o MP4 direto para a Meta (upload resumable), sem precisar hospedar."""
+        from pathlib import Path
+        dados = Path(video).read_bytes()
+        r = self._req("POST", f"{self.user_id}/media", media_type="REELS", upload_type="resumable",
+                      caption=legenda, share_to_feed="true")
+        cid = r["id"]
+        req = urllib.request.Request(f"https://rupload.facebook.com/ig-api-upload/{self.versao}/{cid}", data=dados, method="POST", headers={
+            "Authorization": f"OAuth {self.token}", "offset": "0", "file_size": str(len(dados))})
+        try:
+            with urllib.request.urlopen(req, timeout=300) as resp:
+                corpo = json.loads(resp.read() or b"{}")
+        except urllib.error.HTTPError as e:
+            msg = e.read().decode(errors="replace").replace(self.token, "***")
+            raise ErroInstagram(f"upload do vídeo: HTTP {e.code} {msg}") from None
+        if corpo and corpo.get("success") is False:
+            raise ErroInstagram(f"upload do vídeo falhou: {corpo}")
+        self._aguardar(cid, limite=900)
+        pub = self._req("POST", f"{self.user_id}/media_publish", creation_id=cid)
+        return pub["id"]
+
     def link(self, media_id: str) -> str:
         return self._req("GET", media_id, fields="permalink").get("permalink", "")
