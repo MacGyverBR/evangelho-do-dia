@@ -87,6 +87,7 @@ def montar_reels(leit: Leitura, cards_jpg: list[Path], destino: Path, voz: str =
         subprocess.run([ff, "-y", "-loglevel", "error", "-f", "concat", "-safe", "0", "-i", str(lista),
                         "-vf", "fps=30,format=yuv420p", "-c:v", "libx264", "-preset", "veryfast",
                         "-tune", "stillimage", "-profile:v", "high", "-g", "60", "-keyint_min", "60",
+                        "-crf", "28", "-maxrate", "1000k", "-bufsize", "2000k",
                         "-sc_threshold", "0", "-af", "aresample=async=1:first_pts=0",
                         "-c:a", "aac", "-b:a", "128k", "-ar", "48000", "-ac", "2",
                         "-avoid_negative_ts", "make_zero", "-movflags", "+faststart", str(destino)], check=True)

@@ -133,6 +133,16 @@ def hospedar(arquivos: list[Path]) -> list[str]:
     return urls
 
 
+def hospedar_video(video: Path) -> str:
+    """Põe o MP4 na branch 'imagens' e devolve o link pelo jsDelivr (CDN gratuita que serve
+    como video/mp4; o raw.githubusercontent serve como octet-stream). Limite: 20 MB por arquivo."""
+    raw = hospedar([video])[0]
+    dono, repo, sha, caminho = raw.split("raw.githubusercontent.com/", 1)[1].split("/", 3)
+    url = f"https://cdn.jsdelivr.net/gh/{dono}/{repo}@{sha}/{caminho}"
+    _esperar_disponivel(url, limite=180)
+    return url
+
+
 def _esperar_disponivel(url: str, limite: int = 120) -> None:
     inicio = time.time()
     while True:
@@ -205,7 +215,11 @@ def cmd_ciclo(args) -> int:
                 falhas += 1
         if video:
             try:
-                media_id = ig.publicar_reels(video, texto)
+                try:
+                    media_id = ig.publicar_reels_url(hospedar_video(video), texto)
+                except Exception as e:
+                    print(f"[{secao}] Reels por link falhou ({e}); tentando upload direto...", file=sys.stderr)
+                    media_id = ig.publicar_reels(video, texto)
                 estado[chave_reels] = {"media_id": media_id, "link": ig.link(media_id), "em": agora()}
                 gravar_estado(estado)
                 print(f"[{secao}] Reels publicado: {estado[chave_reels]['link']}")

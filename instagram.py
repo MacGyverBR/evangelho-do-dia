@@ -87,12 +87,20 @@ class Instagram:
         pub = self._req("POST", f"{self.user_id}/media_publish", creation_id=r["id"])
         return pub["id"]
 
+    def publicar_reels_url(self, url: str, legenda: str) -> str:
+        """Reels a partir de um MP4 público (a Meta baixa o arquivo)."""
+        r = self._req("POST", f"{self.user_id}/media", media_type="REELS", video_url=url,
+                      caption=legenda, share_to_feed="true")
+        self._aguardar(r["id"], limite=900)
+        pub = self._req("POST", f"{self.user_id}/media_publish", creation_id=r["id"])
+        return pub["id"]
+
     def publicar_reels(self, video, legenda: str) -> str:
         """Envia o MP4 direto para a Meta (upload resumable), sem precisar hospedar."""
         # O servidor de upload da Meta às vezes recusa o mesmo vídeo ("ProcessingFailedError")
         # e aceita na tentativa seguinte; cada tentativa usa um contêiner novo (os recusados expiram).
         import time
-        tentativas = 6
+        tentativas = 3
         for n in range(1, tentativas + 1):
             try:
                 cid = self.enviar_reels(video, legenda)
