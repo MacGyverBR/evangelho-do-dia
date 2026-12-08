@@ -194,16 +194,23 @@ def cmd_ciclo(args) -> int:
     return 1 if falhas else 0
 
 
+def cmd_verificar(args) -> int:
+    ig = Instagram(os.environ.get("IG_TOKEN", ""), os.environ.get("IG_USER_ID") or None,
+                   os.environ.get("IG_API_VERSAO", "v23.0"))
+    print(f"Token OK: conta @{ig.conta().get('username')} (id {ig.user_id}) via {ig.host}")
+    return 0
+
+
 def main() -> int:
     p = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
-    p.add_argument("comando", choices=["gerar", "ciclo"])
+    p.add_argument("comando", choices=["gerar", "ciclo", "verificar"])
     p.add_argument("--secao", default="todas", choices=["todas", *SECOES])
     p.add_argument("--data", type=lambda s: date.fromisoformat(s) if s else hoje(), default="")
     p.add_argument("--simular", action="store_true", help="não hospeda nem publica")
     args = p.parse_args()
     if isinstance(args.data, str):
         args.data = hoje()
-    return cmd_gerar(args) if args.comando == "gerar" else cmd_ciclo(args)
+    return {"gerar": cmd_gerar, "ciclo": cmd_ciclo, "verificar": cmd_verificar}[args.comando](args)
 
 
 if __name__ == "__main__":

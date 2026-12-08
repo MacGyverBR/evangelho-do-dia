@@ -11,9 +11,9 @@ on:
   workflow_dispatch:
     inputs:
       secao:
-        description: "Seção"
+        description: "Seção (verificar = só testa o token)"
         type: choice
-        options: [todas, leitura1, leitura2, evangelho]
+        options: [todas, leitura1, leitura2, evangelho, verificar]
         default: todas
       data:
         description: "Data AAAA-MM-DD (vazio = hoje)"
@@ -62,6 +62,7 @@ jobs:
           IG_USER_ID: ${{ secrets.IG_USER_ID }}
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
         run: |
+          if [ "${{ steps.plano.outputs.secao }}" = "verificar" ]; then python main.py verificar; exit $?; fi
           ARGS="--secao ${{ steps.plano.outputs.secao }}"
           if [ -n "${{ inputs.data }}" ]; then ARGS="$ARGS --data ${{ inputs.data }}"; fi
           if [ "${{ inputs.simular }}" = "true" ]; then ARGS="$ARGS --simular"; fi

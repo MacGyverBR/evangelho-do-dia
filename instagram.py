@@ -1,7 +1,11 @@
-"""Publicação de carrosséis pela API oficial do Instagram (Instagram Login).
+"""Publicação de carrosséis pela API oficial do Instagram.
 
 Docs: https://developers.facebook.com/docs/instagram-platform/content-publishing
 Fluxo: 1 container por imagem (is_carousel_item) -> container CAROUSEL -> media_publish.
+
+Funciona com os dois tipos de token:
+- login do Instagram (token começa com "IG")  -> graph.instagram.com
+- login unificado / Facebook (token "EAA...") -> graph.facebook.com
 """
 from __future__ import annotations
 
@@ -11,9 +15,6 @@ import urllib.error
 import urllib.parse
 import urllib.request
 
-HOST = "https://graph.instagram.com"
-
-
 class ErroInstagram(RuntimeError):
     pass
 
@@ -22,13 +23,28 @@ class Instagram:
     def __init__(self, token: str, user_id: str | None = None, versao: str = "v23.0"):
         if not token:
             raise ErroInstagram("IG_TOKEN não definido")
-        self.token = token
+        self.token = token.strip()
         self.versao = versao
-        self.user_id = user_id or self.conta()["user_id"]
+        self.login_instagram = self.token.startswith("IG")
+        self.host = "https://graph.instagram.com" if self.login_instagram else "https://graph.facebook.com"
+        self.user_id = user_id or self._descobrir_conta()
+
+    def _descobrir_conta(self) -> str:
+        if self.login_instagram:
+            return self._req("GET", "me", fields="user_id")["user_id"]
+        # token do Facebook: procura a conta do Instagram ligada às páginas/ativos
+        try:
+            paginas = self._req("GET", "me/accounts", fields="instagram_business_account").get("data", [])
+            for p in paginas:
+                if p.get("instagram_business_account"):
+                    return p["instagram_business_account"]["id"]
+        except ErroInstagram:
+            pass
+        raise ErroInstagram("Não consegui descobrir a conta do Instagram; defina o segredo IG_USER_ID")
 
     def _req(self, metodo: str, caminho: str, **params) -> dict:
         params["access_token"] = self.token
-        url = f"{HOST}/{self.versao}/{caminho.lstrip('/')}"
+        url = f"{self.host}/{self.versao}/{caminho.lstrip('/')}"
         dados = urllib.parse.urlencode(params).encode()
         if metodo == "GET":
             req = urllib.request.Request(f"{url}?{dados.decode()}")
@@ -42,7 +58,7 @@ class Instagram:
             raise ErroInstagram(f"{metodo} {caminho}: HTTP {e.code} {corpo}") from None
 
     def conta(self) -> dict:
-        return self._req("GET", "me", fields="user_id,username")
+        return self._req("GET", self.user_id, fields="username")
 
     def _aguardar(self, container_id: str, limite: int = 300) -> None:
         inicio = time.time()
