@@ -5,8 +5,9 @@ name: Renovar token do Instagram
 # "Secrets: Read and write" neste repositório.
 
 on:
-  schedule:
-    - cron: "0 12 1,15 * *"
+  # PAUSADO até o IG_TOKEN ser cadastrado: para religar, remova os "#" das 2 linhas abaixo.
+  # schedule:
+  #   - cron: "0 12 1,15 * *"
   workflow_dispatch:
 
 jobs:
