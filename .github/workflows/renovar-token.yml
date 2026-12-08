@@ -1,0 +1,31 @@
+name: Renovar token do Instagram
+
+# O token de longa duração vale 60 dias. Renovamos a cada ~2 semanas.
+# Requer o segredo GH_PAT: token "fine-grained" do GitHub com permissão
+# "Secrets: Read and write" neste repositório.
+
+on:
+  schedule:
+    - cron: "0 12 1,15 * *"
+  workflow_dispatch:
+
+jobs:
+  renovar:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Renovar e salvar
+        env:
+          IG_TOKEN: ${{ secrets.IG_TOKEN }}
+          GH_TOKEN: ${{ secrets.GH_PAT }}
+        run: |
+          RESP=$(curl -sS --get "https://graph.instagram.com/refresh_access_token" \
+                 --data-urlencode "grant_type=ig_refresh_token" \
+                 --data-urlencode "access_token=${IG_TOKEN}")
+          NOVO=$(echo "$RESP" | jq -r '.access_token // empty')
+          if [ -z "$NOVO" ]; then
+            echo "Falha ao renovar: $(echo "$RESP" | jq -c '.error // .')"
+            exit 1
+          fi
+          echo "::add-mask::$NOVO"
+          gh secret set IG_TOKEN --body "$NOVO" --repo "$GITHUB_REPOSITORY"
+          echo "Token renovado; expira em $(echo "$RESP" | jq -r '.expires_in') segundos."

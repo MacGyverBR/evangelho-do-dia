@@ -1,0 +1,75 @@
+"""Publicação de carrosséis pela API oficial do Instagram (Instagram Login).
+
+Docs: https://developers.facebook.com/docs/instagram-platform/content-publishing
+Fluxo: 1 container por imagem (is_carousel_item) -> container CAROUSEL -> media_publish.
+"""
+from __future__ import annotations
+
+import json
+import time
+import urllib.error
+import urllib.parse
+import urllib.request
+
+HOST = "https://graph.instagram.com"
+
+
+class ErroInstagram(RuntimeError):
+    pass
+
+
+class Instagram:
+    def __init__(self, token: str, user_id: str | None = None, versao: str = "v23.0"):
+        if not token:
+            raise ErroInstagram("IG_TOKEN não definido")
+        self.token = token
+        self.versao = versao
+        self.user_id = user_id or self.conta()["user_id"]
+
+    def _req(self, metodo: str, caminho: str, **params) -> dict:
+        params["access_token"] = self.token
+        url = f"{HOST}/{self.versao}/{caminho.lstrip('/')}"
+        dados = urllib.parse.urlencode(params).encode()
+        if metodo == "GET":
+            req = urllib.request.Request(f"{url}?{dados.decode()}")
+        else:
+            req = urllib.request.Request(url, data=dados, method=metodo)
+        try:
+            with urllib.request.urlopen(req, timeout=60) as r:
+                return json.loads(r.read())
+        except urllib.error.HTTPError as e:
+            corpo = e.read().decode(errors="replace").replace(self.token, "***")
+            raise ErroInstagram(f"{metodo} {caminho}: HTTP {e.code} {corpo}") from None
+
+    def conta(self) -> dict:
+        return self._req("GET", "me", fields="user_id,username")
+
+    def _aguardar(self, container_id: str, limite: int = 300) -> None:
+        inicio = time.time()
+        while True:
+            st = self._req("GET", container_id, fields="status_code,status").get("status_code")
+            if st in ("FINISHED", "PUBLISHED"):
+                return
+            if st in ("ERROR", "EXPIRED"):
+                raise ErroInstagram(f"container {container_id} com status {st}")
+            if time.time() - inicio > limite:
+                raise ErroInstagram(f"container {container_id} não ficou pronto ({st})")
+            time.sleep(4)
+
+    def publicar_carrossel(self, urls: list[str], legenda: str) -> str:
+        if not 2 <= len(urls) <= 10:
+            raise ErroInstagram(f"carrossel precisa de 2 a 10 imagens (recebeu {len(urls)})")
+        filhos = []
+        for url in urls:
+            r = self._req("POST", f"{self.user_id}/media", image_url=url, is_carousel_item="true")
+            filhos.append(r["id"])
+        for f in filhos:
+            self._aguardar(f)
+        r = self._req("POST", f"{self.user_id}/media", media_type="CAROUSEL",
+                      children=",".join(filhos), caption=legenda)
+        self._aguardar(r["id"])
+        pub = self._req("POST", f"{self.user_id}/media_publish", creation_id=r["id"])
+        return pub["id"]
+
+    def link(self, media_id: str) -> str:
+        return self._req("GET", media_id, fields="permalink").get("permalink", "")

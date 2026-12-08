@@ -1,0 +1,210 @@
+"""Evangelho do Dia -> Instagram.
+
+Uso:
+  python main.py gerar  [--secao todas|leitura1|leitura2|evangelho] [--data AAAA-MM-DD]
+      Só gera os cards e a legenda em saida/ (para conferir localmente).
+
+  python main.py ciclo  [--secao ...] [--data ...] [--simular]
+      Gera, hospeda as imagens no GitHub (branch 'imagens') e publica no
+      Instagram o que ainda não foi publicado. Usado pelo GitHub Actions.
+
+Variáveis de ambiente (ciclo):
+  IG_TOKEN            token de longa duração do Instagram (obrigatório)
+  IG_USER_ID          id da conta (opcional; descoberto pelo token)
+  GITHUB_REPOSITORY   dono/repo (preenchido pelo Actions)
+  GITHUB_TOKEN        token do Actions, para enviar as imagens
+"""
+from __future__ import annotations
+
+import argparse
+import json
+import os
+import shutil
+import subprocess
+import sys
+import tempfile
+import time
+import urllib.request
+from datetime import date, datetime, timedelta, timezone
+from pathlib import Path
+
+import cards
+import liturgia
+from instagram import Instagram
+
+RAIZ = Path(__file__).parent
+SAIDA = RAIZ / "saida"
+ESTADO = RAIZ / "estado" / "publicados.json"
+SECOES = ["leitura1", "leitura2", "evangelho"]
+BRASILIA = timezone(timedelta(hours=-3))  # sem horário de verão desde 2019
+LIMITE_LEGENDA = 2200
+
+HASHTAGS = {
+    "evangelho": "#evangelhododia #evangelho #palavradodia #liturgiadiaria #catolicos",
+    "leitura": "#leituradodia #palavradodia #liturgiadiaria #biblia #catolicos",
+}
+
+
+def hoje() -> date:
+    return datetime.now(BRASILIA).date()
+
+
+# ------------------------------------------------------------- legenda
+
+def legenda(leit: liturgia.Leitura, lit: liturgia.Liturgia) -> str:
+    evangelho = leit.rotulo == "Evangelho"
+    icone = "✝️" if evangelho else "📖"
+    secao = cards.titulo_secao(leit).upper()
+    cabeca = (f"{icone} {secao} · {cards.data_extenso(lit.data)}\n"
+              f"{lit.indicacao}\n\n"
+              f"{leit.titulo} ({leit.citacao})\n\n")
+    final = (f"\n\n{'Palavra da Salvação.' if evangelho else 'Palavra do Senhor.'}\n\n"
+             f"Fonte: Vatican News (vaticannews.va)\n"
+             f"{HASHTAGS['evangelho' if evangelho else 'leitura']}")
+    espaco = LIMITE_LEGENDA - len(cabeca) - len(final) - 40
+    corpo = ""
+    for v in leit.versiculos:
+        trecho = (" " if corpo else "") + v.texto
+        if len(corpo) + len(trecho) > espaco:
+            corpo += " […] (texto completo no carrossel)"
+            break
+        corpo += trecho
+    return cabeca + corpo + final
+
+
+# -------------------------------------------------------------- estado
+
+def ler_estado() -> dict:
+    return json.loads(ESTADO.read_text("utf-8")) if ESTADO.exists() else {}
+
+
+def gravar_estado(estado: dict) -> None:
+    ESTADO.parent.mkdir(parents=True, exist_ok=True)
+    ESTADO.write_text(json.dumps(estado, ensure_ascii=False, indent=2, sort_keys=True) + "\n", "utf-8")
+
+
+# ------------------------------------------------------------- geração
+
+def gerar_secao(lit: liturgia.Liturgia, secao: str) -> tuple[list[Path], str] | None:
+    leit = lit.secao(secao)
+    if not leit or not leit.versiculos:
+        return None
+    pasta = SAIDA / lit.data.isoformat() / secao
+    if pasta.exists():
+        shutil.rmtree(pasta)
+    arquivos = cards.gerar(leit, lit.data, lit.indicacao, pasta)
+    texto = legenda(leit, lit)
+    (pasta / "legenda.txt").write_text(texto, "utf-8")
+    return arquivos, texto
+
+
+# ----------------------------------------------------------- hospedagem
+
+def _git(*args, cwd):
+    subprocess.run(["git", *args], cwd=cwd, check=True, capture_output=True, text=True)
+
+
+def hospedar(arquivos: list[Path]) -> list[str]:
+    """Envia as imagens para a branch órfã 'imagens' e devolve URLs públicas."""
+    repo = os.environ["GITHUB_REPOSITORY"]
+    token = os.environ["GITHUB_TOKEN"]
+    with tempfile.TemporaryDirectory() as tmp:
+        tmp = Path(tmp)
+        nomes = []
+        for a in arquivos:
+            rel = a.relative_to(SAIDA).as_posix()
+            destino = tmp / rel
+            destino.parent.mkdir(parents=True, exist_ok=True)
+            shutil.copy2(a, destino)
+            nomes.append(rel)
+        _git("init", "-q", "-b", "imagens", cwd=tmp)
+        _git("add", ".", cwd=tmp)
+        _git("-c", "user.name=github-actions[bot]",
+             "-c", "user.email=41898282+github-actions[bot]@users.noreply.github.com",
+             "commit", "-q", "-m", "imagens do dia", cwd=tmp)
+        remoto = f"https://x-access-token:{token}@github.com/{repo}.git"
+        _git("push", "-q", "--force", remoto, "HEAD:refs/heads/imagens", cwd=tmp)
+        sha = subprocess.run(["git", "rev-parse", "HEAD"], cwd=tmp, check=True,
+                             capture_output=True, text=True).stdout.strip()
+    urls = [f"https://raw.githubusercontent.com/{repo}/{sha}/{n}" for n in nomes]
+    _esperar_disponivel(urls[0])
+    return urls
+
+
+def _esperar_disponivel(url: str, limite: int = 120) -> None:
+    inicio = time.time()
+    while True:
+        try:
+            with urllib.request.urlopen(urllib.request.Request(url, method="HEAD"), timeout=20) as r:
+                if r.status == 200:
+                    return
+        except Exception:
+            pass
+        if time.time() - inicio > limite:
+            raise RuntimeError(f"imagem não ficou disponível: {url}")
+        time.sleep(5)
+
+
+# ------------------------------------------------------------- comandos
+
+def cmd_gerar(args) -> int:
+    lit = liturgia.baixar(args.data)
+    for secao in (SECOES if args.secao == "todas" else [args.secao]):
+        r = gerar_secao(lit, secao)
+        if not r:
+            print(f"[{secao}] não há nesta data")
+            continue
+        arquivos, _ = r
+        print(f"[{secao}] {len(arquivos)} cards em {arquivos[0].parent}")
+    return 0
+
+
+def cmd_ciclo(args) -> int:
+    estado = ler_estado()
+    lit = liturgia.baixar(args.data)
+    ig = None if args.simular else Instagram(os.environ.get("IG_TOKEN", ""),
+                                             os.environ.get("IG_USER_ID") or None,
+                                             os.environ.get("IG_API_VERSAO", "v23.0"))
+    falhas = 0
+    for secao in (SECOES if args.secao == "todas" else [args.secao]):
+        chave = f"{lit.data.isoformat()}/{secao}"
+        if chave in estado:
+            print(f"[{secao}] já publicado: {estado[chave].get('link')}")
+            continue
+        r = gerar_secao(lit, secao)
+        if not r:
+            print(f"[{secao}] não há nesta data")
+            continue
+        arquivos, texto = r
+        if args.simular:
+            print(f"[{secao}] SIMULAÇÃO: {len(arquivos)} cards, legenda com {len(texto)} caracteres")
+            continue
+        try:
+            urls = hospedar(arquivos)
+            media_id = ig.publicar_carrossel(urls, texto)
+            link = ig.link(media_id)
+        except Exception as e:  # segue para a próxima seção; o Actions marca falha no fim
+            print(f"[{secao}] ERRO: {e}", file=sys.stderr)
+            falhas += 1
+            continue
+        estado[chave] = {"media_id": media_id, "link": link,
+                         "em": datetime.now(BRASILIA).isoformat(timespec="seconds")}
+        gravar_estado(estado)
+        print(f"[{secao}] publicado: {link}")
+    return 1 if falhas else 0
+
+
+def main() -> int:
+    p = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
+    p.add_argument("comando", choices=["gerar", "ciclo"])
+    p.add_argument("--secao", default="todas", choices=["todas", *SECOES])
+    p.add_argument("--data", type=lambda s: date.fromisoformat(s) if s else hoje(), default="")
+    p.add_argument("--simular", action="store_true", help="não hospeda nem publica")
+    args = p.parse_args()
+    if isinstance(args.data, str):
+        args.data = hoje()
+    return cmd_gerar(args) if args.comando == "gerar" else cmd_ciclo(args)
+
+
+if __name__ == "__main__":
+    sys.exit(main())

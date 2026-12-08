@@ -1,0 +1,88 @@
+name: Publicar no Instagram
+
+on:
+  schedule:
+    # Horários em UTC (Brasília = UTC-3). O GitHub pode atrasar alguns minutos.
+    - cron: "0 9 * * *"    # 06:00 - Primeira Leitura
+    - cron: "30 9 * * *"   # 06:30 - Segunda Leitura (só domingos e solenidades)
+    - cron: "0 10 * * *"   # 07:00 - Evangelho
+    - cron: "0 13 * * *"   # 10:00 - repescagem: publica o que tiver faltado
+  workflow_dispatch:
+    inputs:
+      secao:
+        description: "Seção"
+        type: choice
+        options: [todas, leitura1, leitura2, evangelho]
+        default: todas
+      data:
+        description: "Data AAAA-MM-DD (vazio = hoje)"
+        required: false
+        default: ""
+      simular:
+        description: "Só simular (não publica)"
+        type: boolean
+        default: true
+
+permissions:
+  contents: write
+
+concurrency:
+  group: publicar-instagram
+  cancel-in-progress: false
+
+jobs:
+  publicar:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+          cache: pip
+
+      - run: pip install -r requirements.txt
+
+      - name: Escolher seção
+        id: plano
+        run: |
+          case "${{ github.event.schedule }}" in
+            "0 9 * * *")  echo "secao=leitura1"  >> "$GITHUB_OUTPUT" ;;
+            "30 9 * * *") echo "secao=leitura2"  >> "$GITHUB_OUTPUT" ;;
+            "0 10 * * *") echo "secao=evangelho" >> "$GITHUB_OUTPUT" ;;
+            "0 13 * * *") echo "secao=todas"     >> "$GITHUB_OUTPUT" ;;
+            *)            echo "secao=${{ inputs.secao }}" >> "$GITHUB_OUTPUT" ;;
+          esac
+
+      - name: Gerar e publicar
+        env:
+          IG_TOKEN: ${{ secrets.IG_TOKEN }}
+          IG_USER_ID: ${{ secrets.IG_USER_ID }}
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          ARGS="--secao ${{ steps.plano.outputs.secao }}"
+          if [ -n "${{ inputs.data }}" ]; then ARGS="$ARGS --data ${{ inputs.data }}"; fi
+          if [ "${{ inputs.simular }}" = "true" ]; then ARGS="$ARGS --simular"; fi
+          python main.py ciclo $ARGS
+
+      - name: Guardar prévia dos cards
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: cards
+          path: saida/
+          retention-days: 7
+          if-no-files-found: ignore
+
+      - name: Registrar publicações
+        if: always()
+        run: |
+          if [ -n "$(git status --porcelain estado/)" ]; then
+            git config user.name "github-actions[bot]"
+            git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+            git add estado/
+            git commit -m "Publicações de $(TZ=America/Sao_Paulo date +%F)"
+            git pull --rebase -q
+            git push
+          fi
