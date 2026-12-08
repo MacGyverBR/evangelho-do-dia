@@ -32,8 +32,46 @@ TEMA = {
     "corpo_min": 30,
     "entrelinha": 1.32,
     "perfil": "@evangelhododiabrasil",
+    "paleta": "noite",              # "noite", "pergaminho" ou "liturgico" (cor do tempo litúrgico)
     "max_itens": 10,                # limite de itens por carrossel na API
 }
+
+PALETAS = {
+    # nome: (fundo, fundo_capa, texto, destaque, suave)
+    "noite":      ((28, 37, 61), (20, 27, 46), (245, 239, 224), (212, 175, 85), (160, 168, 190)),
+    "pergaminho": ((244, 236, 216), (236, 225, 197), (52, 38, 28), (128, 32, 40), (120, 100, 80)),
+    # cores do tempo litúrgico (modo "liturgico")
+    "advento":    ((58, 36, 82), (44, 26, 64), (246, 240, 228), (218, 182, 96), (190, 172, 206)),
+    "natal":      ((250, 246, 236), (244, 236, 214), (48, 40, 30), (176, 136, 42), (130, 114, 90)),
+    "quaresma":   ((70, 40, 78), (52, 28, 58), (244, 238, 230), (200, 170, 120), (186, 166, 190)),
+    "pascoa":     ((250, 246, 236), (244, 236, 214), (48, 40, 30), (176, 136, 42), (130, 114, 90)),
+    "comum":      ((30, 70, 52), (22, 54, 40), (244, 240, 226), (214, 182, 98), (168, 196, 176)),
+    "vermelho":   ((112, 24, 30), (88, 16, 22), (248, 238, 226), (230, 190, 110), (214, 170, 160)),
+}
+
+
+def tempo_liturgico(indicacao: str) -> str:
+    """Escolhe a paleta pela indicação do dia (ex.: '2ª Semana do Advento')."""
+    t = indicacao.lower()
+    if any(p in t for p in ("mártir", "martir", "pentecostes", "paixão", "apóstolo")):
+        return "vermelho"
+    if "solenidade" in t or "festa" in t:   # festas e solenidades: branco
+        return "natal"
+    if "advento" in t:
+        return "advento"
+    if "quaresma" in t or "cinzas" in t:
+        return "quaresma"
+    if "páscoa" in t or "pascoa" in t:
+        return "pascoa"
+    if "natal" in t or "epifania" in t:
+        return "natal"
+    return "comum"
+
+
+def usar_paleta(nome: str) -> None:
+    fundo, capa, texto, destaque, suave = PALETAS[nome]
+    TEMA.update(fundo=fundo, fundo_capa=capa, texto=texto, destaque=destaque, suave=suave)
+
 
 MESES = ["janeiro", "fevereiro", "março", "abril", "maio", "junho", "julho",
          "agosto", "setembro", "outubro", "novembro", "dezembro"]
@@ -193,6 +231,7 @@ def titulo_secao(leitura: Leitura) -> str:
 
 def gerar(leitura: Leitura, dia: date, indicacao: str, pasta: Path) -> list[Path]:
     pasta.mkdir(parents=True, exist_ok=True)
+    usar_paleta(tempo_liturgico(indicacao) if TEMA["paleta"] == "liturgico" else TEMA["paleta"])
     W, H, m = TEMA["largura"], TEMA["altura"], TEMA["margem"]
     grupos = agrupar(leitura.versiculos, TEMA["max_itens"] - 2)
     total = len(grupos) + 2
