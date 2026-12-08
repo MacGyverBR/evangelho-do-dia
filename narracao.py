@@ -82,6 +82,12 @@ def montar_reels(leit: Leitura, cards_jpg: list[Path], destino: Path, voz: str =
         lista = tmp / "lista.txt"
         lista.write_text("".join(f"file '{p.as_posix()}'\n" for p in partes), "utf-8")
         destino.parent.mkdir(parents=True, exist_ok=True)
+        # Recodifica numa passada só (fps constante, GOP fechado, áudio contínuo): a junção com
+        # "-c copy" deixava lacunas de tempo que o Instagram recusa em vídeos mais longos.
         subprocess.run([ff, "-y", "-loglevel", "error", "-f", "concat", "-safe", "0", "-i", str(lista),
-                        "-c", "copy", "-movflags", "+faststart", str(destino)], check=True)
+                        "-vf", "fps=30,format=yuv420p", "-c:v", "libx264", "-preset", "veryfast",
+                        "-tune", "stillimage", "-profile:v", "high", "-g", "60", "-keyint_min", "60",
+                        "-sc_threshold", "0", "-af", "aresample=async=1:first_pts=0",
+                        "-c:a", "aac", "-b:a", "128k", "-ar", "48000", "-ac", "2",
+                        "-avoid_negative_ts", "make_zero", "-movflags", "+faststart", str(destino)], check=True)
     return destino

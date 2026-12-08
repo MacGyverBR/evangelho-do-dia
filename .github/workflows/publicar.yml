@@ -1,13 +1,12 @@
 name: Publicar no Instagram
 
 on:
-  # PAUSADO até o IG_TOKEN ser cadastrado: para religar, remova os "#" das 5 linhas abaixo.
-  # schedule:
-  #   # Horários em UTC (Brasília = UTC-3). O GitHub pode atrasar alguns minutos.
-  #   - cron: "0 9 * * *"    # 06:00 - Primeira Leitura
-  #   - cron: "30 9 * * *"   # 06:30 - Segunda Leitura (só domingos e solenidades)
-  #   - cron: "0 10 * * *"   # 07:00 - Evangelho
-  #   - cron: "0 13 * * *"   # 10:00 - repescagem: publica o que tiver faltado
+  schedule:
+    # Horários em UTC (Brasília = UTC-3). O GitHub pode atrasar alguns minutos.
+    - cron: "0 9 * * *"    # 06:00 - Primeira Leitura
+    - cron: "30 9 * * *"   # 06:30 - Segunda Leitura (só domingos e solenidades)
+    - cron: "0 10 * * *"   # 07:00 - Evangelho
+    - cron: "0 13 * * *"   # 10:00 - repescagem: publica o que tiver faltado
   workflow_dispatch:
     inputs:
       secao:
