@@ -89,6 +89,13 @@ class Instagram:
 
     def publicar_reels(self, video, legenda: str) -> str:
         """Envia o MP4 direto para a Meta (upload resumable), sem precisar hospedar."""
+        cid = self.enviar_reels(video, legenda)
+        self._aguardar(cid, limite=900)
+        pub = self._req("POST", f"{self.user_id}/media_publish", creation_id=cid)
+        return pub["id"]
+
+    def enviar_reels(self, video, legenda: str) -> str:
+        """Cria o contêiner e envia o vídeo, SEM publicar. Devolve o id do contêiner."""
         from pathlib import Path
         dados = Path(video).read_bytes()
         r = self._req("POST", f"{self.user_id}/media", media_type="REELS", upload_type="resumable",
@@ -104,9 +111,7 @@ class Instagram:
             raise ErroInstagram(f"upload do vídeo: HTTP {e.code} {msg}") from None
         if corpo and corpo.get("success") is False:
             raise ErroInstagram(f"upload do vídeo falhou: {corpo}")
-        self._aguardar(cid, limite=900)
-        pub = self._req("POST", f"{self.user_id}/media_publish", creation_id=cid)
-        return pub["id"]
+        return cid
 
     def link(self, media_id: str) -> str:
         return self._req("GET", media_id, fields="permalink").get("permalink", "")

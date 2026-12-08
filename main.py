@@ -222,16 +222,45 @@ def cmd_verificar(args) -> int:
     return 0
 
 
+def cmd_testar_reels(args) -> int:
+    """Diagnóstico: envia variantes do Reels do Evangelho SEM publicar e diz quais a Meta aceita."""
+    ig = Instagram(os.environ.get("IG_TOKEN", ""), os.environ.get("IG_USER_ID") or None,
+                   os.environ.get("IG_API_VERSAO", "v23.0"))
+    lit = liturgia.baixar(args.data)
+    arquivos, _ = gerar_secao(lit, "evangelho")
+    pasta = arquivos[0].parent
+    original = narracao.montar_reels(lit.secao("evangelho"), arquivos, pasta / "reels.mp4")
+    ff = narracao._ffmpeg()
+    comum = ["-c:v", "libx264", "-preset", "veryfast", "-pix_fmt", "yuv420p", "-r", "30",
+             "-c:a", "aac", "-b:a", "128k", "-ar", "48000", "-movflags", "+faststart"]
+    variantes = {"completo": original}
+    for nome, extra in {"corte58s": ["-t", "58"], "corte62s": ["-t", "62"],
+                        "720p": ["-vf", "scale=720:1280"]}.items():
+        destino = pasta / f"teste-{nome}.mp4"
+        subprocess.run([ff, "-y", "-loglevel", "error", "-i", str(original), *extra, *comum, str(destino)],
+                       check=True)
+        variantes[nome] = destino
+    for nome, arq in variantes.items():
+        try:
+            cid = ig.enviar_reels(arq, "teste (não publicado)")
+            ig._aguardar(cid, limite=600)
+            print(f"[{nome}] ACEITO ({arq.stat().st_size // 1024} KB)")
+        except Exception as e:
+            print(f"[{nome}] RECUSADO ({arq.stat().st_size // 1024} KB): {e}")
+    return 0
+
+
 def main() -> int:
     p = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
-    p.add_argument("comando", choices=["gerar", "ciclo", "verificar"])
+    p.add_argument("comando", choices=["gerar", "ciclo", "verificar", "testar-reels"])
     p.add_argument("--secao", default="todas", choices=["todas", *SECOES])
     p.add_argument("--data", type=lambda s: date.fromisoformat(s) if s else hoje(), default="")
     p.add_argument("--simular", action="store_true", help="não hospeda nem publica")
     args = p.parse_args()
     if isinstance(args.data, str):
         args.data = hoje()
-    return {"gerar": cmd_gerar, "ciclo": cmd_ciclo, "verificar": cmd_verificar}[args.comando](args)
+    return {"gerar": cmd_gerar, "ciclo": cmd_ciclo, "verificar": cmd_verificar,
+            "testar-reels": cmd_testar_reels}[args.comando](args)
 
 
 if __name__ == "__main__":
