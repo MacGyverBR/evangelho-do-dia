@@ -89,8 +89,20 @@ class Instagram:
 
     def publicar_reels(self, video, legenda: str) -> str:
         """Envia o MP4 direto para a Meta (upload resumable), sem precisar hospedar."""
-        cid = self.enviar_reels(video, legenda)
-        self._aguardar(cid, limite=900)
+        # O servidor de upload da Meta às vezes recusa o mesmo vídeo ("ProcessingFailedError")
+        # e aceita na tentativa seguinte; cada tentativa usa um contêiner novo (os recusados expiram).
+        import time
+        tentativas = 6
+        for n in range(1, tentativas + 1):
+            try:
+                cid = self.enviar_reels(video, legenda)
+                self._aguardar(cid, limite=900)
+                break
+            except ErroInstagram as e:
+                if n == tentativas:
+                    raise
+                print(f"  Reels: tentativa {n} recusada ({str(e)[:80]}); tentando de novo...", flush=True)
+                time.sleep(20 * n)
         pub = self._req("POST", f"{self.user_id}/media_publish", creation_id=cid)
         return pub["id"]
 
@@ -102,7 +114,8 @@ class Instagram:
                       caption=legenda, share_to_feed="true")
         cid = r["id"]
         req = urllib.request.Request(f"https://rupload.facebook.com/ig-api-upload/{self.versao}/{cid}", data=dados, method="POST", headers={
-            "Authorization": f"OAuth {self.token}", "offset": "0", "file_size": str(len(dados))})
+            "Authorization": f"OAuth {self.token}", "offset": "0", "file_size": str(len(dados)),
+            "Content-Type": "application/octet-stream"})
         try:
             with urllib.request.urlopen(req, timeout=300) as resp:
                 corpo = json.loads(resp.read() or b"{}")
