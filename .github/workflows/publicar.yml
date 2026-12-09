@@ -74,7 +74,7 @@ jobs:
         env:
           IG_TOKEN: ${{ secrets.IG_TOKEN }}
           IG_USER_ID: ${{ secrets.IG_USER_ID }}
-          PUBLICAR_FACEBOOK: "0"         # "1" = também posta na Página do Facebook
+          PUBLICAR_FACEBOOK: "1"         # "1" = também posta na Página do Facebook
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
         run: |
           if [ "${{ steps.plano.outputs.secao }}" = "verificar" ]; then python main.py verificar; exit $?; fi
