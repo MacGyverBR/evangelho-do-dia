@@ -40,6 +40,7 @@ SECOES = ["leitura1", "salmo", "leitura2", "evangelho"]  # ordem da liturgia
 BRASILIA = timezone(timedelta(hours=-3))  # sem horário de verão desde 2019
 LIMITE_LEGENDA = 2200
 REELS = os.environ.get("PUBLICAR_REELS", "1") != "0"   # além do carrossel, publica um Reels narrado
+FACEBOOK = os.environ.get("PUBLICAR_FACEBOOK", "0") == "1"  # também posta na Página do Facebook
 
 HASHTAGS = {
     "evangelho": "#evangelhododia #evangelho #palavradodia #liturgiadiaria #catolicos",
@@ -181,19 +182,35 @@ def cmd_gerar(args) -> int:
     return 0
 
 
+def _facebook():
+    from facebook import Facebook
+    return Facebook(os.environ.get("IG_TOKEN", ""), os.environ.get("FB_PAGE_ID") or None,
+                    os.environ.get("IG_API_VERSAO", "v23.0"))
+
+
 def cmd_ciclo(args) -> int:
     estado = ler_estado()
     lit = liturgia.baixar(args.data)
-    ig = None if args.simular else Instagram(os.environ.get("IG_TOKEN", ""),
-                                             os.environ.get("IG_USER_ID") or None,
-                                             os.environ.get("IG_API_VERSAO", "v23.0"))
+    ig = fb = None
     falhas = 0
+    if not args.simular:
+        ig = Instagram(os.environ.get("IG_TOKEN", ""), os.environ.get("IG_USER_ID") or None,
+                       os.environ.get("IG_API_VERSAO", "v23.0"))
+        if FACEBOOK:
+            try:
+                fb = _facebook()
+            except Exception as e:  # problema só no Facebook não impede o Instagram
+                print(f"ERRO ao conectar na Página do Facebook: {e}", file=sys.stderr)
+                falhas += 1
+    agora = lambda: datetime.now(BRASILIA).isoformat(timespec="seconds")
     for secao in (SECOES if args.secao == "todas" else [args.secao]):
         chave = f"{lit.data.isoformat()}/{secao}"
-        chave_reels = f"{chave}/reels"
-        falta_carrossel = chave not in estado
-        falta_reels = REELS and chave_reels not in estado
-        if not falta_carrossel and not falta_reels:
+        # o que falta publicar nesta seção (cada item é registrado à parte, para a repescagem)
+        falta = {"ig": chave not in estado,
+                 "ig_reels": REELS and f"{chave}/reels" not in estado,
+                 "fb": FACEBOOK and f"{chave}/fb" not in estado,
+                 "fb_reels": FACEBOOK and REELS and f"{chave}/fb-reels" not in estado}
+        if not any(falta.values()):
             print(f"[{secao}] já publicado: {estado[chave].get('link')}")
             continue
         r = gerar_secao(lit, secao)
@@ -203,7 +220,7 @@ def cmd_ciclo(args) -> int:
         arquivos, texto = r
         leit = lit.secao(secao)
         video = None
-        if falta_reels:
+        if falta["ig_reels"] or falta["fb_reels"]:
             try:
                 video = narracao.montar_reels(leit, arquivos, arquivos[0].parent / "reels.mp4")
             except Exception as e:
@@ -213,29 +230,46 @@ def cmd_ciclo(args) -> int:
             print(f"[{secao}] SIMULAÇÃO: {len(arquivos)} cards, legenda com {len(texto)} caracteres"
                   + (f", Reels em {video}" if video else ""))
             continue
-        agora = lambda: datetime.now(BRASILIA).isoformat(timespec="seconds")
-        if falta_carrossel:
+        links = {}  # hospeda uma vez só e reaproveita nas duas redes
+
+        def imagens():
+            if "imagens" not in links:
+                links["imagens"] = hospedar(arquivos)
+            return links["imagens"]
+
+        def link_video():
+            if "video" not in links:
+                links["video"] = hospedar_video(video)
+            return links["video"]
+
+        def registrar(nome, sufixo, publicar, link):
+            nonlocal falhas
             try:
-                media_id = ig.publicar_carrossel(hospedar(arquivos), texto)
-                estado[chave] = {"media_id": media_id, "link": ig.link(media_id), "em": agora()}
+                media_id = publicar()
+                k = chave + sufixo
+                estado[k] = {"media_id": media_id, "link": link(media_id), "em": agora()}
                 gravar_estado(estado)
-                print(f"[{secao}] carrossel publicado: {estado[chave]['link']}")
+                print(f"[{secao}] {nome} publicado: {estado[k]['link']}")
             except Exception as e:  # segue adiante; o Actions marca falha no fim
-                print(f"[{secao}] ERRO no carrossel: {e}", file=sys.stderr)
+                print(f"[{secao}] ERRO no {nome}: {e}", file=sys.stderr)
                 falhas += 1
-        if video:
+
+        def ig_reels():
             try:
-                try:
-                    media_id = ig.publicar_reels_url(hospedar_video(video), texto)
-                except Exception as e:
-                    print(f"[{secao}] Reels por link falhou ({e}); tentando upload direto...", file=sys.stderr)
-                    media_id = ig.publicar_reels(video, texto)
-                estado[chave_reels] = {"media_id": media_id, "link": ig.link(media_id), "em": agora()}
-                gravar_estado(estado)
-                print(f"[{secao}] Reels publicado: {estado[chave_reels]['link']}")
+                return ig.publicar_reels_url(link_video(), texto)
             except Exception as e:
-                print(f"[{secao}] ERRO no Reels: {e}", file=sys.stderr)
-                falhas += 1
+                print(f"[{secao}] Reels por link falhou ({e}); tentando upload direto...", file=sys.stderr)
+                return ig.publicar_reels(video, texto)
+
+        if falta["ig"]:
+            registrar("carrossel", "", lambda: ig.publicar_carrossel(imagens(), texto), ig.link)
+        if video and falta["ig_reels"]:
+            registrar("Reels", "/reels", ig_reels, ig.link)
+        if fb and falta["fb"]:
+            registrar("álbum do Facebook", "/fb", lambda: fb.publicar_album(imagens(), texto), fb.link_post)
+        if fb and video and falta["fb_reels"]:
+            registrar("Reels do Facebook", "/fb-reels", lambda: fb.publicar_reels_url(link_video(), texto),
+                      fb.link_reels)
     return 1 if falhas else 0
 
 
@@ -243,6 +277,11 @@ def cmd_verificar(args) -> int:
     ig = Instagram(os.environ.get("IG_TOKEN", ""), os.environ.get("IG_USER_ID") or None,
                    os.environ.get("IG_API_VERSAO", "v23.0"))
     print(f"Token OK: conta @{ig.conta().get('username')} (id {ig.user_id}) via {ig.host}")
+    try:
+        fb = _facebook()
+        print(f"Facebook OK: Página '{fb.nome}' (id {fb.page_id})")
+    except Exception as e:
+        print(f"Facebook ainda não liberado: {e}")
     return 0
 
 
