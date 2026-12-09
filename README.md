@@ -16,10 +16,11 @@ GitHub Actions (cron) ─► liturgia.py  baixa a página do dia e separa os ver
 
 | Horário (Brasília) | O que publica |
 |---|---|
-| 06:00 | Primeira Leitura |
-| 06:30 | Segunda Leitura (se houver) |
-| 07:00 | Evangelho |
-| 10:00 | Repescagem do que tiver falhado |
+| 00:05 | Primeira Leitura |
+| 00:15 | Salmo Responsorial |
+| 00:25 | Segunda Leitura (se houver) |
+| 00:35 | Evangelho |
+| 05:07 e 08:07 | Repescagem do que tiver falhado |
 
 Os horários ficam em `.github/workflows/publicar.yml` (em UTC, ou seja, +3h).
 Carrossel: até 10 cards; quando há mais versículos, eles são agrupados.

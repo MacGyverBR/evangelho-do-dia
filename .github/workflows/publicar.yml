@@ -3,11 +3,13 @@ name: Publicar no Instagram
 on:
   schedule:
     # Horários em UTC (Brasília = UTC-3). O GitHub pode atrasar alguns minutos.
-    - cron: "0 9 * * *"    # 06:00 - Primeira Leitura
-    - cron: "20 9 * * *"   # 06:20 - Salmo Responsorial
-    - cron: "40 9 * * *"   # 06:40 - Segunda Leitura (só domingos e solenidades)
-    - cron: "0 10 * * *"   # 07:00 - Evangelho
-    - cron: "0 13 * * *"   # 10:00 - repescagem: publica o que tiver faltado
+    # Fora da hora cheia, quando o GitHub mais atrasa ou pula execuções.
+    - cron: "5 3 * * *"    # 00:05 - Primeira Leitura
+    - cron: "15 3 * * *"   # 00:15 - Salmo Responsorial
+    - cron: "25 3 * * *"   # 00:25 - Segunda Leitura (só domingos e solenidades)
+    - cron: "35 3 * * *"   # 00:35 - Evangelho
+    - cron: "7 8 * * *"    # 05:07 - repescagem: publica o que tiver faltado
+    - cron: "7 11 * * *"   # 08:07 - repescagem final
   workflow_dispatch:
     inputs:
       secao:
@@ -62,11 +64,11 @@ jobs:
         id: plano
         run: |
           case "${{ github.event.schedule }}" in
-            "0 9 * * *")  echo "secao=leitura1"  >> "$GITHUB_OUTPUT" ;;
-            "20 9 * * *") echo "secao=salmo"     >> "$GITHUB_OUTPUT" ;;
-            "40 9 * * *") echo "secao=leitura2"  >> "$GITHUB_OUTPUT" ;;
-            "0 10 * * *") echo "secao=evangelho" >> "$GITHUB_OUTPUT" ;;
-            "0 13 * * *") echo "secao=todas"     >> "$GITHUB_OUTPUT" ;;
+            "5 3 * * *")  echo "secao=leitura1"  >> "$GITHUB_OUTPUT" ;;
+            "15 3 * * *") echo "secao=salmo"     >> "$GITHUB_OUTPUT" ;;
+            "25 3 * * *") echo "secao=leitura2"  >> "$GITHUB_OUTPUT" ;;
+            "35 3 * * *") echo "secao=evangelho" >> "$GITHUB_OUTPUT" ;;
+            "7 8 * * *"|"7 11 * * *") echo "secao=todas" >> "$GITHUB_OUTPUT" ;;
             *)            echo "secao=${{ inputs.secao }}" >> "$GITHUB_OUTPUT" ;;
           esac
 
