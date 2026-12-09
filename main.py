@@ -282,6 +282,13 @@ def cmd_verificar(args) -> int:
         print(f"Facebook OK: Página '{fb.nome}' (id {fb.page_id})")
     except Exception as e:
         print(f"Facebook ainda não liberado: {e}")
+    try:
+        from facebook import Facebook, ErroFacebook
+        f = Facebook.__new__(Facebook)
+        f.versao, f._segredos, f.token = os.environ.get("IG_API_VERSAO", "v23.0"), [ig.token], ig.token
+        print(f"Permissões do token: {', '.join(f.permissoes())}")
+    except Exception as e:
+        print(f"Não consegui ler as permissões do token: {e}")
     return 0
 
 

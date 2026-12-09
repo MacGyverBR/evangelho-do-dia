@@ -48,7 +48,20 @@ class Facebook:
                 corpo = corpo.replace(s, "***")
             raise ErroFacebook(f"{metodo} {caminho}: HTTP {e.code} {corpo}") from None
 
+    def permissoes(self) -> list[str]:
+        """Permissões concedidas ao token (só os nomes), para diagnóstico."""
+        dados = self._req("GET", "me/permissions", access_token=self._segredos[0]).get("data", [])
+        return sorted(d["permission"] for d in dados if d.get("status") == "granted")
+
     def _token_da_pagina(self, page_id: str | None) -> tuple[str, str]:
+        if page_id:  # caminho direto: a Página pelo ID
+            try:
+                p = self._req("GET", page_id, fields="id,name,access_token")
+                if p.get("access_token"):
+                    self.nome = p.get("name", "")
+                    return p["id"], p["access_token"]
+            except ErroFacebook as e:
+                self._erro_direto = str(e)
         paginas = self._req("GET", "me/accounts", fields="id,name,access_token").get("data", [])
         for p in paginas:
             if not page_id or p["id"] == page_id:
@@ -57,7 +70,9 @@ class Facebook:
                 self.nome = p.get("name", "")
                 return p["id"], p["access_token"]
         raise ErroFacebook("Página não encontrada para este token: confira se a Página foi atribuída ao "
-                           "usuário do sistema e se o token tem pages_manage_posts / pages_show_list")
+                           "usuário do sistema e se o token tem pages_manage_posts / pages_show_list"
+                           + (f" (consulta direta: {self._erro_direto})" if getattr(self, "_erro_direto", "") else "")
+                           + f" (páginas listadas: {[p.get('name') for p in paginas]})")
 
     # ------------------------------------------------------------ álbum
 
