@@ -74,7 +74,6 @@ jobs:
         env:
           IG_TOKEN: ${{ secrets.IG_TOKEN }}
           IG_USER_ID: ${{ secrets.IG_USER_ID }}
-          FB_PAGE_ID: "61596967367839"   # Página "Evangelho do Dia Brasil"
           PUBLICAR_FACEBOOK: "0"         # "1" = também posta na Página do Facebook
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
         run: |

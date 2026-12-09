@@ -72,7 +72,7 @@ class Facebook:
         raise ErroFacebook("Página não encontrada para este token: confira se a Página foi atribuída ao "
                            "usuário do sistema e se o token tem pages_manage_posts / pages_show_list"
                            + (f" (consulta direta: {self._erro_direto})" if getattr(self, "_erro_direto", "") else "")
-                           + f" (páginas listadas: {[p.get('name') for p in paginas]})")
+                           + f" (páginas listadas: {[(p.get('name'), p.get('id')) for p in paginas]})")
 
     # ------------------------------------------------------------ álbum
 
