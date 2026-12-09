@@ -4,6 +4,16 @@
     "link": "https://www.instagram.com/p/DgrBUw0kSdb/",
     "media_id": "17908093494673707"
   },
+  "2026-12-08/evangelho/fb": {
+    "em": "2026-12-08T22:45:05-03:00",
+    "link": "https://www.facebook.com/122108218335565578/posts/122108224053565578",
+    "media_id": "1424621207408613_122108224053565578"
+  },
+  "2026-12-08/evangelho/fb-reels": {
+    "em": "2026-12-08T22:45:15-03:00",
+    "link": "https://www.facebook.com/reel/1038575345198325",
+    "media_id": "1038575345198325"
+  },
   "2026-12-08/evangelho/reels": {
     "em": "2026-12-08T01:01:31-03:00",
     "link": "https://www.instagram.com/reel/DgrGMJ_P-lg/",
@@ -13,6 +23,16 @@
     "em": "2026-12-08T00:14:05-03:00",
     "link": "https://www.instagram.com/p/DgrA03tkcgo/",
     "media_id": "18046005695846176"
+  },
+  "2026-12-08/leitura1/fb": {
+    "em": "2026-12-08T22:41:20-03:00",
+    "link": "https://www.facebook.com/122108218335565578/posts/122108218191565578",
+    "media_id": "1424621207408613_122108218191565578"
+  },
+  "2026-12-08/leitura1/fb-reels": {
+    "em": "2026-12-08T22:41:35-03:00",
+    "link": "https://www.facebook.com/reel/2742044049545819",
+    "media_id": "2742044049545819"
   },
   "2026-12-08/leitura1/reels": {
     "em": "2026-12-08T00:59:43-03:00",
@@ -24,9 +44,39 @@
     "link": "https://www.instagram.com/p/DgrBCZmEQVM/",
     "media_id": "18115886483184343"
   },
+  "2026-12-08/leitura2/fb": {
+    "em": "2026-12-08T22:44:05-03:00",
+    "link": "https://www.facebook.com/122108218335565578/posts/122108222187565578",
+    "media_id": "1424621207408613_122108222187565578"
+  },
+  "2026-12-08/leitura2/fb-reels": {
+    "em": "2026-12-08T22:44:16-03:00",
+    "link": "https://www.facebook.com/reel/1312985651448652",
+    "media_id": "1312985651448652"
+  },
   "2026-12-08/leitura2/reels": {
     "em": "2026-12-08T00:16:38-03:00",
     "link": "https://www.instagram.com/reel/DgrBERhAAs-/",
     "media_id": "18462730501124363"
+  },
+  "2026-12-08/salmo": {
+    "em": "2026-12-08T22:42:25-03:00",
+    "link": "https://www.instagram.com/p/DgtbJBRF5W2/",
+    "media_id": "18188350372426686"
+  },
+  "2026-12-08/salmo/fb": {
+    "em": "2026-12-08T22:43:24-03:00",
+    "link": "https://www.facebook.com/122108218335565578/posts/122108221011565578",
+    "media_id": "1424621207408613_122108221011565578"
+  },
+  "2026-12-08/salmo/fb-reels": {
+    "em": "2026-12-08T22:43:33-03:00",
+    "link": "https://www.facebook.com/reel/1194067903152915",
+    "media_id": "1194067903152915"
+  },
+  "2026-12-08/salmo/reels": {
+    "em": "2026-12-08T22:43:16-03:00",
+    "link": "https://www.instagram.com/reel/DgtbKt7h7eB/",
+    "media_id": "18360525286173033"
   }
 }
