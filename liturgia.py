@@ -14,6 +14,8 @@ from datetime import date
 from html.parser import HTMLParser
 
 URL_DIA = "https://www.vaticannews.va/pt/palavra-do-dia/{:04d}/{:02d}/{:02d}.html"
+# O Vatican News não traz o Salmo; ele vem da API aberta "Liturgia Diária" (texto da CNBB).
+URL_SALMO = "https://liturgia.up.railway.app/v2/?dia={:02d}&mes={:02d}&ano={:04d}"
 USER_AGENT = "Mozilla/5.0 (compatible; evangelho-do-dia/1.0)"
 
 RE_MARCADOR = re.compile(r"(\d+\s*,\s*)?\d+[a-z]?")  # "26", "10,1", "9a"
@@ -31,13 +33,20 @@ class Versiculo:
 
 @dataclass
 class Leitura:
-    rotulo: str            # "Primeira Leitura", "Segunda Leitura", "Evangelho"
+    rotulo: str            # "Primeira Leitura", "Salmo Responsorial", "Segunda Leitura", "Evangelho"
     titulo: str            # "Leitura do Livro do Profeta Isaías"
     referencia: str        # "35,1-10"
     versiculos: list[Versiculo] = field(default_factory=list)
+    refrao: str = ""       # só no Salmo
+
+    @property
+    def salmo(self) -> bool:
+        return self.rotulo == "Salmo Responsorial"
 
     @property
     def livro_curto(self) -> str:
+        if self.salmo:  # "Salmo 84(85)"; cânticos já vêm com o livro ("Lc 1", "Is 12")
+            return "Salmo" if self.referencia[:1].isdigit() else ""
         return nome_curto(self.titulo)
 
     @property
@@ -56,10 +65,13 @@ class Liturgia:
     indicacao: str                         # "Terça-feira, Imaculada Conceição..., Solenidade"
     leituras: list[Leitura]                # primeira (e segunda, se houver)
     evangelho: Leitura | None
+    salmo: Leitura | None = None
 
     def secao(self, nome: str) -> Leitura | None:
         if nome == "evangelho":
             return self.evangelho
+        if nome == "salmo":
+            return self.salmo
         idx = {"leitura1": 0, "leitura2": 1}.get(nome)
         if idx is None:
             raise ValueError(f"seção desconhecida: {nome}")
@@ -237,7 +249,37 @@ def baixar(dia: date) -> Liturgia:
     req = urllib.request.Request(url, headers={"User-Agent": USER_AGENT})
     with urllib.request.urlopen(req, timeout=30) as r:
         html = r.read().decode("utf-8", errors="replace")
-    return interpretar(html, dia, url)
+    lit = interpretar(html, dia, url)
+    try:
+        lit.salmo = baixar_salmo(dia)
+    except Exception as e:  # sem o Salmo, o resto do dia segue normalmente
+        print(f"[salmo] não foi possível obter: {e}")
+    return lit
+
+
+def baixar_salmo(dia: date) -> Leitura | None:
+    import json
+    req = urllib.request.Request(URL_SALMO.format(dia.day, dia.month, dia.year),
+                                 headers={"User-Agent": USER_AGENT})
+    with urllib.request.urlopen(req, timeout=30) as r:
+        dados = json.loads(r.read().decode("utf-8"))
+    if dados.get("data") != dia.strftime("%d/%m/%Y"):
+        raise RuntimeError(f"a API devolveu outra data ({dados.get('data')})")
+    return interpretar_salmo((dados.get("leituras") or {}).get("salmo") or [])
+
+
+def interpretar_salmo(itens: list[dict]) -> Leitura | None:
+    if not itens:
+        return None
+    s = itens[0]  # quando há opções, a primeira é a do dia
+    estrofes = [re.sub(r"^[–—-]\s*", "", e).strip() for e in (s.get("texto") or "").split("\n")]
+    estrofes = [e for e in estrofes if e]
+    if not estrofes:
+        return None
+    ref = re.sub(r"^Sl\.?\s*", "", (s.get("referencia") or "").strip())
+    return Leitura(rotulo="Salmo Responsorial", titulo="Salmo Responsorial", referencia=ref,
+                   versiculos=[Versiculo(None, e) for e in estrofes],
+                   refrao=_limpa(s.get("refrao") or "").rstrip())
 
 
 # --------------------------------------------------------- nome curto

@@ -6,6 +6,7 @@ sobre o próprio fundo desfocado).
 """
 from __future__ import annotations
 
+import re
 import subprocess
 import tempfile
 import wave
@@ -54,8 +55,20 @@ def _vertical(card: Path, destino: Path) -> None:
 
 def roteiro(leit: Leitura) -> list[str]:
     """Texto falado de cada card, na mesma ordem dos cards."""
+    grupos = agrupar(leit.versiculos, TEMA["max_itens"] - 2)
+    if leit.salmo:
+        # R. · estrofe R. · estrofe R. · … · última estrofe · R. (no card final)
+        numero = re.sub(r"\(.*?\)|[,.].*$", "", leit.referencia).strip()
+        refrao = leit.refrao.rstrip(".!") + "."
+        nome = f"Salmo {numero}. " if numero[:1].isdigit() else ""
+        falas = [f"Salmo Responsorial. {nome}Refrão: {refrao}"]
+        for i, grupo in enumerate(grupos):
+            texto = " ".join(v.texto for v in grupo)
+            falas.append(texto if i == len(grupos) - 1 else f"{texto} {refrao}")
+        falas.append(refrao)
+        return falas
     falas = [leit.titulo + "."]
-    for grupo in agrupar(leit.versiculos, TEMA["max_itens"] - 2):
+    for grupo in grupos:
         falas.append(" ".join(v.texto for v in grupo))
     falas.append("Palavra da Salvação." if leit.rotulo == "Evangelho" else "Palavra do Senhor.")
     return falas

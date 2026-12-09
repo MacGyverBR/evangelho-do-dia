@@ -4,7 +4,8 @@ on:
   schedule:
     # Horários em UTC (Brasília = UTC-3). O GitHub pode atrasar alguns minutos.
     - cron: "0 9 * * *"    # 06:00 - Primeira Leitura
-    - cron: "30 9 * * *"   # 06:30 - Segunda Leitura (só domingos e solenidades)
+    - cron: "20 9 * * *"   # 06:20 - Salmo Responsorial
+    - cron: "40 9 * * *"   # 06:40 - Segunda Leitura (só domingos e solenidades)
     - cron: "0 10 * * *"   # 07:00 - Evangelho
     - cron: "0 13 * * *"   # 10:00 - repescagem: publica o que tiver faltado
   workflow_dispatch:
@@ -12,7 +13,7 @@ on:
       secao:
         description: "Seção (verificar = só testa o token)"
         type: choice
-        options: [todas, leitura1, leitura2, evangelho, verificar, testar-reels]
+        options: [todas, leitura1, salmo, leitura2, evangelho, verificar, testar-reels]
         default: todas
       data:
         description: "Data AAAA-MM-DD (vazio = hoje)"
@@ -62,7 +63,8 @@ jobs:
         run: |
           case "${{ github.event.schedule }}" in
             "0 9 * * *")  echo "secao=leitura1"  >> "$GITHUB_OUTPUT" ;;
-            "30 9 * * *") echo "secao=leitura2"  >> "$GITHUB_OUTPUT" ;;
+            "20 9 * * *") echo "secao=salmo"     >> "$GITHUB_OUTPUT" ;;
+            "40 9 * * *") echo "secao=leitura2"  >> "$GITHUB_OUTPUT" ;;
             "0 10 * * *") echo "secao=evangelho" >> "$GITHUB_OUTPUT" ;;
             "0 13 * * *") echo "secao=todas"     >> "$GITHUB_OUTPUT" ;;
             *)            echo "secao=${{ inputs.secao }}" >> "$GITHUB_OUTPUT" ;;

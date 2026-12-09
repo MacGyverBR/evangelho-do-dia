@@ -16,6 +16,9 @@ PASTA = Path(__file__).parent / "fundos"
 AZUL = np.array([28, 37, 61], dtype=np.float32)
 AZUL_ESC = np.array([14, 19, 34], dtype=np.float32)
 OURO = np.array([212, 175, 85], dtype=np.float32)
+VINHETA = 0.55   # força do escurecimento nas bordas
+TRAMA = 1.0      # intensidade da textura do linho
+SUFIXO = ""      # "" = fundos escuros; "-claro" = versão clara (ver claros())
 
 rng = np.random.default_rng(7)
 yy, xx = np.mgrid[0:H, 0:W].astype(np.float32)
@@ -24,12 +27,13 @@ yy, xx = np.mgrid[0:H, 0:W].astype(np.float32)
 def _salvar(arr: np.ndarray, nome: str) -> Path:
     PASTA.mkdir(exist_ok=True)
     img = Image.fromarray(np.clip(arr, 0, 255).astype(np.uint8), "RGB")
-    caminho = PASTA / f"{nome}.jpg"
+    caminho = PASTA / f"{nome}{SUFIXO}.jpg"
     img.save(caminho, quality=92)
     return caminho
 
 
-def _vinheta(forca=0.55) -> np.ndarray:
+def _vinheta(forca=None) -> np.ndarray:
+    forca = VINHETA if forca is None else forca * VINHETA / 0.55
     d = np.sqrt(((xx - W / 2) / (W * 0.75)) ** 2 + ((yy - H / 2) / (H * 0.75)) ** 2)
     return (1 - forca * np.clip(d, 0, 1) ** 1.6)[..., None]
 
@@ -99,7 +103,7 @@ def linho() -> Path:
     base = _base_gradiente()
     fios_h = rng.normal(0, 1, (H, 1)) * 5
     fios_v = rng.normal(0, 1, (1, W)) * 5
-    trama = (fios_h + fios_v + rng.normal(0, 3, (H, W)))[..., None]
+    trama = (fios_h + fios_v + rng.normal(0, 3, (H, W)))[..., None] * TRAMA
     img = Image.fromarray(np.clip(base + trama, 0, 255).astype(np.uint8)).filter(ImageFilter.GaussianBlur(0.6))
     arr = np.asarray(img).astype(np.float32)
     return _salvar(arr * _vinheta(0.45), "linho")
@@ -120,8 +124,39 @@ def cruz() -> Path:
     return _salvar(arr * _vinheta() + _ruido(4), "cruz")
 
 
+def papel() -> Path:
+    """Papel de pergaminho com manchas suaves (pensado para a versão clara)."""
+    base = _base_gradiente()
+    manchas = rng.normal(0, 1, (H // 30 + 1, W // 30 + 1)).astype(np.float32)
+    img = Image.fromarray(((manchas - manchas.min()) / np.ptp(manchas) * 255).astype(np.uint8))
+    manchas = np.asarray(img.resize((W, H), Image.BICUBIC).filter(ImageFilter.GaussianBlur(40)))
+    manchas = (manchas.astype(np.float32) / 255 - 0.5)[..., None]
+    fibras = rng.normal(0, 1, (H, W)).astype(np.float32)
+    fibras = np.asarray(Image.fromarray(np.clip(fibras * 40 + 128, 0, 255).astype(np.uint8))
+                        .filter(ImageFilter.BoxBlur(1))).astype(np.float32)[..., None] - 128
+    arr = base + manchas * 55 * np.array([1.0, 0.9, 0.6], dtype=np.float32) + fibras * 0.12
+    return _salvar(arr * _vinheta() + _ruido(2), "papel")
+
+
 GERADORES = {"luz": luz, "raios": raios, "vitral": vitral, "linho": linho, "cruz": cruz}
 
+
+def claros() -> list[Path]:
+    """Versão clara (marfim com luz dourada), para alternar com a escura dia sim, dia não."""
+    global AZUL, AZUL_ESC, OURO, VINHETA, TRAMA, SUFIXO, rng
+    rng = np.random.default_rng(11)
+    AZUL = np.array([248, 243, 231], dtype=np.float32)      # topo: marfim
+    AZUL_ESC = np.array([236, 226, 203], dtype=np.float32)  # base: areia
+    OURO = np.array([232, 196, 120], dtype=np.float32)      # luz: dourado de sol
+    VINHETA, TRAMA, SUFIXO = 0.14, 0.45, "-claro"
+    return [f() for f in (luz, raios, linho, cruz, papel)]
+
+
 if __name__ == "__main__":
-    for nome, f in GERADORES.items():
-        print(f())
+    import sys
+    if "--claros" in sys.argv:
+        for c in claros():
+            print(c)
+    else:
+        for nome, f in GERADORES.items():
+            print(f())

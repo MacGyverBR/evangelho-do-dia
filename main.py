@@ -36,7 +36,7 @@ from instagram import Instagram
 RAIZ = Path(__file__).parent
 SAIDA = RAIZ / "saida"
 ESTADO = RAIZ / "estado" / "publicados.json"
-SECOES = ["leitura1", "leitura2", "evangelho"]
+SECOES = ["leitura1", "salmo", "leitura2", "evangelho"]  # ordem da liturgia
 BRASILIA = timezone(timedelta(hours=-3))  # sem horário de verão desde 2019
 LIMITE_LEGENDA = 2200
 REELS = os.environ.get("PUBLICAR_REELS", "1") != "0"   # além do carrossel, publica um Reels narrado
@@ -44,6 +44,7 @@ REELS = os.environ.get("PUBLICAR_REELS", "1") != "0"   # além do carrossel, pub
 HASHTAGS = {
     "evangelho": "#evangelhododia #evangelho #palavradodia #liturgiadiaria #catolicos",
     "leitura": "#leituradodia #palavradodia #liturgiadiaria #biblia #catolicos",
+    "salmo": "#salmododia #salmos #palavradodia #liturgiadiaria #catolicos",
 }
 
 
@@ -55,18 +56,27 @@ def hoje() -> date:
 
 def legenda(leit: liturgia.Leitura, lit: liturgia.Liturgia) -> str:
     evangelho = leit.rotulo == "Evangelho"
-    icone = "✝️" if evangelho else "📖"
+    icone = "✝️" if evangelho else "🎶" if leit.salmo else "📖"
     secao = cards.titulo_secao(leit).upper()
-    cabeca = (f"{icone} {secao} · {cards.data_extenso(lit.data)}\n"
-              f"{lit.indicacao}\n\n"
-              f"{leit.titulo} ({leit.citacao})\n\n")
-    final = (f"\n\n{'Palavra da Salvação.' if evangelho else 'Palavra do Senhor.'}\n\n"
-             f"Fonte: Vatican News (vaticannews.va)\n"
-             f"{HASHTAGS['evangelho' if evangelho else 'leitura']}")
+    if leit.salmo:
+        cabeca = (f"{icone} {secao} · {cards.data_extenso(lit.data)}\n"
+                  f"{lit.indicacao}\n\n"
+                  f"{leit.citacao}\n"
+                  f"R. {leit.refrao}\n\n")
+        final = (f"\n\nFonte: Liturgia Diária (CNBB)\n"
+                 f"{HASHTAGS['salmo']}")
+    else:
+        cabeca = (f"{icone} {secao} · {cards.data_extenso(lit.data)}\n"
+                  f"{lit.indicacao}\n\n"
+                  f"{leit.titulo} ({leit.citacao})\n\n")
+        final = (f"\n\n{'Palavra da Salvação.' if evangelho else 'Palavra do Senhor.'}\n\n"
+                 f"Fonte: Vatican News (vaticannews.va)\n"
+                 f"{HASHTAGS['evangelho' if evangelho else 'leitura']}")
+    separador = "\n\n" if leit.salmo else " "  # no Salmo, uma estrofe por parágrafo
     espaco = LIMITE_LEGENDA - len(cabeca) - len(final) - 40
     corpo = ""
     for v in leit.versiculos:
-        trecho = (" " if corpo else "") + v.texto
+        trecho = (separador if corpo else "") + v.texto
         if len(corpo) + len(trecho) > espaco:
             corpo += " […] (texto completo no carrossel)"
             break
