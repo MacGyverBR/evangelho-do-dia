@@ -8,6 +8,7 @@ versículos vêm num <p> próprio (ex.: <p>26</p>), mas há dias sem números.
 from __future__ import annotations
 
 import re
+from html import unescape
 import urllib.request
 from dataclasses import dataclass, field
 from datetime import date
@@ -20,8 +21,10 @@ USER_AGENT = "Mozilla/5.0 (compatible; evangelho-do-dia/1.0)"
 
 RE_MARCADOR = re.compile(r"(\d+\s*,\s*)?\d+[a-z]?")  # "26", "10,1", "9a"
 RE_REF_FINAL = re.compile(r"(\d+\s*,\s*\d[\w\s.,;\-–]*?)\s*$")
-RE_REF_LINHA = re.compile(r"^\d+\s*,\s*\d")
+RE_REF_LINHA = re.compile(r"^(?:[1-3]?\s?[A-ZÀ-Ú][a-zà-ú]{0,4}\.?\s+)?\d+\s*,\s*\d")  # "3,8" ou "Ecl 48,1"
 RE_ROTULO = re.compile(r"^(Primeira|Segunda|Terceira) Leitura$", re.I)
+# número de versículo colado no texto: "10os discípulos", "1O profeta", "“11Jesus"
+RE_MARCADOR_COLADO = re.compile(r"(?:(?<=^)|(?<=[\s“\"«(]))(\d{1,3})(?=[^\W\d_]|[“\"«])")
 RE_ACLAMACAO = re.compile(r"^(—\s*)?Palavra d[oa] (Senhor|Salvação)\.?$", re.I)
 
 
@@ -181,6 +184,8 @@ def _monta_leitura(rotulo: str, paragrafos: list[list[str]]) -> Leitura:
         if fluxo and fluxo[0] and RE_REF_LINHA.match(fluxo[0]):
             referencia = fluxo.pop(0)
     titulo = titulo.rstrip(" /").strip()
+    referencia = re.sub(r"\s*\([^)]*\)\s*$", "", referencia)            # "(NV)"
+    referencia = re.sub(r"^[1-3]?\s?[A-ZÀ-Ú][a-zà-ú]{0,4}\.?\s+", "", referencia.strip())  # "Ecl "
     referencia = re.sub(r"\s+", "", referencia.strip(" /"))
     referencia = referencia.replace(";", "; ")
 
@@ -215,6 +220,15 @@ def _monta_leitura(rotulo: str, paragrafos: list[list[str]]) -> Leitura:
         versiculos = [v for v in versiculos if v.texto]
         if intro and versiculos:
             versiculos[0].texto = " ".join(intro + [versiculos[0].texto])
+    elif len(RE_MARCADOR_COLADO.findall(" ".join(textos))) >= 2:
+        # números colados no texto (formato do Vatican News desde 12/12/2026)
+        partes = RE_MARCADOR_COLADO.split(" ".join(textos))
+        intro_txt = partes[0].strip()
+        for num, txt in zip(partes[1::2], partes[2::2]):
+            if txt.strip():
+                versiculos.append(Versiculo(num, txt.strip()))
+        if intro_txt and versiculos:
+            versiculos[0].texto = f"{intro_txt} {versiculos[0].texto}"
     else:
         # sem números: junta fragmentos curtos que terminam sem pontuação final
         for t in textos:
@@ -241,7 +255,27 @@ def interpretar(html: str, dia: date, url: str = "") -> Liturgia:
         rotulo = rotulo or ("Primeira Leitura" if i == 0 else "Segunda Leitura")
         leituras.append(_monta_leitura(rotulo, pars))
     evangelho = _monta_leitura("Evangelho", evangelho_par) if evangelho_par else None
+    if evangelho and not evangelho.referencia:
+        evangelho.referencia = _referencia_no_texto(html, evangelho)
     return Liturgia(dia, url, _limpa(p.indicacao), leituras, evangelho)
+
+
+_SIGLAS_EVANGELHO = {"mateus": "Mt", "marcos": "Mc", "lucas": "Lc", "joão": "Jo"}
+
+
+def _referencia_no_texto(html: str, leit: Leitura) -> str:
+    """Quando a página não traz a referência no lugar de costume, procura uma citação do
+    mesmo trecho no resto da página (ex.: "Mt 17, 10-13" no comentário)."""
+    nome = leit.titulo.lower().rsplit(" ", 1)[-1]
+    sigla = _SIGLAS_EVANGELHO.get(nome)
+    numerados = [v.numero for v in leit.versiculos if v.numero and v.numero.isdigit()]
+    if not sigla or not numerados:
+        return ""
+    texto = _limpa(re.sub(r"<[^>]+>", " ", unescape(html)))
+    for m in re.finditer(rf"\b{sigla}\s*(\d+)\s*,\s*(\d+)([\w\s.,;\-–]*?\d)?(?=\W)", texto):
+        if m.group(2) == numerados[0]:
+            return re.sub(r"\s+", "", m.group(0)[len(sigla):]).replace("–", "-")
+    return ""
 
 
 def baixar(dia: date) -> Liturgia:
@@ -297,19 +331,19 @@ def nome_curto(titulo: str) -> str:
     m = re.search(r"(Primeira|Segunda|Terceira) Carta de São (\w+)(?: (?:aos|a|às) (\w+))?", t, re.I)
     if m:
         return f"{_ORDINAIS[m.group(1).lower()]} {m.group(3) or m.group(2)}"
-    m = re.search(r"Carta de São Paulo (?:aos|a|às) (\w+)", t)
+    m = re.search(r"Carta de São Paulo (?:aos|a|às) (\w+)", t, re.I)
     if m:
         return m.group(1)
-    m = re.search(r"Carta aos (\w+)", t)
+    m = re.search(r"Carta aos (\w+)", t, re.I)
     if m:
         return m.group(1)
-    m = re.search(r"Carta de São (\w+)", t)
+    m = re.search(r"Carta de São (\w+)", t, re.I)
     if m:
         return m.group(1)
     m = re.search(r"(Primeiro|Segundo) Livro d[oa]s? (\w+)", t, re.I)
     if m:
         return f"{_ORDINAIS[m.group(1).lower()]} {m.group(2)}"
-    m = re.search(r"Livro d[oa]s? (?:Profeta |Profetisa )?([\wÀ-ú]+)", t)
+    m = re.search(r"Livro d[oa]s? (?:Profeta |Profetisa )?([\wÀ-ú]+)", t, re.I)
     if m:
         return m.group(1)
-    return re.sub(r"^(Leitura|Proclamação) d[oa]s? ", "", t)
+    return re.sub(r"^(Leitura|Proclamação|D[oa]) (livro )?d[oa]s? ", "", t, flags=re.I)

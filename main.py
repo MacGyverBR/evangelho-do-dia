@@ -273,6 +273,39 @@ def cmd_ciclo(args) -> int:
     return 1 if falhas else 0
 
 
+def cmd_refazer(args) -> int:
+    """Apaga o que já foi publicado de uma seção (Instagram e Facebook) e publica de novo."""
+    if args.secao == "todas":
+        print("refazer precisa de uma seção específica (ex.: --secao evangelho)", file=sys.stderr)
+        return 2
+    estado = ler_estado()
+    chave = f"{args.data.isoformat()}/{args.secao}"
+    itens = [(k, estado[k]) for k in (chave, f"{chave}/reels", f"{chave}/fb", f"{chave}/fb-reels")
+             if k in estado]
+    if args.simular:
+        for k, v in itens:
+            print(f"SIMULAÇÃO: apagaria {k} ({v.get('link')})")
+        return cmd_ciclo(args)
+    ig = Instagram(os.environ.get("IG_TOKEN", ""), os.environ.get("IG_USER_ID") or None,
+                   os.environ.get("IG_API_VERSAO", "v23.0"))
+    fb = _facebook() if FACEBOOK else None
+    falhas = 0
+    for k, v in itens:
+        rede = fb if "/fb" in k else ig
+        try:
+            if rede is None:
+                raise RuntimeError("Facebook desligado")
+            rede._req("DELETE", v["media_id"])
+            print(f"apagado: {k} ({v.get('link')})")
+        except Exception as e:  # segue: a nova publicação sai de qualquer forma
+            print(f"NÃO consegui apagar {k} ({v.get('link')}): {e}", file=sys.stderr)
+            falhas += 1
+        del estado[k]
+        gravar_estado(estado)
+    r = cmd_ciclo(args)
+    return 1 if (r or falhas) else 0
+
+
 def cmd_verificar(args) -> int:
     ig = Instagram(os.environ.get("IG_TOKEN", ""), os.environ.get("IG_USER_ID") or None,
                    os.environ.get("IG_API_VERSAO", "v23.0"))
@@ -322,7 +355,7 @@ def cmd_testar_reels(args) -> int:
 
 def main() -> int:
     p = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
-    p.add_argument("comando", choices=["gerar", "ciclo", "verificar", "testar-reels"])
+    p.add_argument("comando", choices=["gerar", "ciclo", "refazer", "verificar", "testar-reels"])
     p.add_argument("--secao", default="todas", choices=["todas", *SECOES])
     p.add_argument("--data", type=lambda s: date.fromisoformat(s) if s else hoje(), default="")
     p.add_argument("--simular", action="store_true", help="não hospeda nem publica")
@@ -330,7 +363,7 @@ def main() -> int:
     if isinstance(args.data, str):
         args.data = hoje()
     return {"gerar": cmd_gerar, "ciclo": cmd_ciclo, "verificar": cmd_verificar,
-            "testar-reels": cmd_testar_reels}[args.comando](args)
+            "testar-reels": cmd_testar_reels, "refazer": cmd_refazer}[args.comando](args)
 
 
 if __name__ == "__main__":

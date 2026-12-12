@@ -25,6 +25,10 @@ on:
         description: "Só simular (não publica)"
         type: boolean
         default: true
+      refazer:
+        description: "Refazer: apaga o que já saiu desta seção e publica de novo"
+        type: boolean
+        default: false
 
 permissions:
   contents: write
@@ -84,6 +88,7 @@ jobs:
           ARGS="--secao ${{ steps.plano.outputs.secao }}"
           if [ -n "${{ inputs.data }}" ]; then ARGS="$ARGS --data ${{ inputs.data }}"; fi
           if [ "${{ inputs.simular }}" = "true" ]; then ARGS="$ARGS --simular"; fi
+          if [ "${{ inputs.refazer }}" = "true" ]; then python main.py refazer $ARGS; exit $?; fi
           python main.py ciclo $ARGS
 
       - name: Guardar prévia dos cards
