@@ -285,13 +285,13 @@ def baixar(dia: date) -> Liturgia:
         html = r.read().decode("utf-8", errors="replace")
     lit = interpretar(html, dia, url)
     try:
-        lit.salmo = baixar_salmo(dia)
+        lit.salmo = baixar_salmo(dia, lit)
     except Exception as e:  # sem o Salmo, o resto do dia segue normalmente
         print(f"[salmo] não foi possível obter: {e}")
     return lit
 
 
-def baixar_salmo(dia: date) -> Leitura | None:
+def _dados_salmo(dia: date) -> dict:
     import json
     req = urllib.request.Request(URL_SALMO.format(dia.day, dia.month, dia.year),
                                  headers={"User-Agent": USER_AGENT})
@@ -299,6 +299,49 @@ def baixar_salmo(dia: date) -> Leitura | None:
         dados = json.loads(r.read().decode("utf-8"))
     if dados.get("data") != dia.strftime("%d/%m/%Y"):
         raise RuntimeError(f"a API devolveu outra data ({dados.get('data')})")
+    return dados
+
+
+def _so_numeros(ref: str) -> str:
+    """'Mt 17, 10-13' e '17,10-13' -> '17,10-13' (para comparar referências)."""
+    return re.sub(r"[^\d,.\-]", "", ref.replace("–", "-"))
+
+
+def _combina(dados: dict, lit: Liturgia) -> bool:
+    """O Salmo da API só serve se a API estiver no mesmo dia litúrgico do Vatican News
+    (no Brasil há festas próprias, ex.: Guadalupe em 12/12)."""
+    L = dados.get("leituras") or {}
+    pares = [((L.get("evangelho") or [{}])[0].get("referencia", ""),
+              lit.evangelho.referencia if lit.evangelho else "")]
+    if lit.leituras:
+        pares.append(((L.get("primeiraLeitura") or [{}])[0].get("referencia", ""), lit.leituras[0].referencia))
+    pares = [(_so_numeros(a), _so_numeros(b)) for a, b in pares if a and b]
+    return bool(pares) and all(a == b for a, b in pares)
+
+
+def baixar_salmo(dia: date, lit: Liturgia | None = None) -> Leitura | None:
+    dados = _dados_salmo(dia)
+    if lit is not None and not _combina(dados, lit):
+        # procura o mesmo dia litúrgico em anos anteriores (mesmo dia da semana, ±2 semanas)
+        from datetime import timedelta
+        achado = None
+        for anos in (1, 2, 3):
+            for semanas in (0, -1, 1, -2, 2):
+                outro = dia - timedelta(days=364 * anos + 7 * semanas)
+                try:
+                    d2 = _dados_salmo(outro)
+                except Exception:
+                    continue
+                if _combina(d2, lit):
+                    achado = (outro, d2)
+                    break
+            if achado:
+                break
+        if not achado:
+            raise RuntimeError(f"o Salmo da API ({dados.get('liturgia')}) não combina com as leituras do dia")
+        print(f"[salmo] a API traz outra celebração hoje ({dados.get('liturgia')}); "
+              f"usando o Salmo de {achado[0].strftime('%d/%m/%Y')}, com as mesmas leituras")
+        dados = achado[1]
     return interpretar_salmo((dados.get("leituras") or {}).get("salmo") or [])
 
 

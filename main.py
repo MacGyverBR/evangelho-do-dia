@@ -298,8 +298,11 @@ def cmd_refazer(args) -> int:
             rede._req("DELETE", v["media_id"])
             print(f"apagado: {k} ({v.get('link')})")
         except Exception as e:  # segue: a nova publicação sai de qualquer forma
-            print(f"NÃO consegui apagar {k} ({v.get('link')}): {e}", file=sys.stderr)
-            falhas += 1
+            if rede is ig:  # a API do Instagram não apaga posts: isso fica para o app
+                print(f"AVISO: apague pelo app do Instagram: {v.get('link')}")
+            else:
+                print(f"NÃO consegui apagar {k} ({v.get('link')}): {e}", file=sys.stderr)
+                falhas += 1
         del estado[k]
         gravar_estado(estado)
     r = cmd_ciclo(args)
