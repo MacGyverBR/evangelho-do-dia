@@ -74,17 +74,6 @@ class Facebook:
                            + (f" (consulta direta: {self._erro_direto})" if getattr(self, "_erro_direto", "") else "")
                            + f" (páginas listadas: {[(p.get('name'), p.get('id')) for p in paginas]})")
 
-    def listar(self, caminho: str, raiz: bool = False, **params) -> list[dict]:
-        """Todas as páginas de uma listagem (da Página ou, com raiz=True, de outro objeto)."""
-        itens, base = [], caminho if raiz else f"{self.page_id}/{caminho}"
-        while True:
-            r = self._req("GET", base, limit="100", **params)
-            itens += r.get("data", [])
-            pag = r.get("paging", {})
-            if not pag.get("next"):
-                return itens
-            params["after"] = pag["cursors"]["after"]
-
     # ------------------------------------------------------------ álbum
 
     def publicar_album(self, urls: list[str], legenda: str) -> str:
