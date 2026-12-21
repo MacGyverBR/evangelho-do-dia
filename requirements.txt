@@ -2,4 +2,3 @@ pillow>=10
 sherpa-onnx==2.0.4
 numpy>=1.26
 imageio-ffmpeg>=0.5
-pyphen>=0.14
