@@ -1,0 +1,90 @@
+{
+ "data": "2027-01-01",
+ "aprovado": true,
+ "indicacao": "Solenidade da Santa Mãe de Deus, Maria",
+ "credito": "Texto: Bíblia Figueiredo, ed. Toma e Lê (tomaele.com.br), CC BY 4.0, adaptado",
+ "leituras": {
+  "leitura1": {
+   "titulo": "Leitura do Livro dos Números",
+   "citacao": "Números 6,22-27",
+   "versiculos": [
+    [
+     "22",
+     "O Senhor falou a Moisés, dizendo:"
+    ],
+    [
+     "23",
+     "Dize a Aarão e a seus filhos: Assim abençoareis os filhos de Israel, dizendo-lhes:"
+    ],
+    [
+     "24",
+     "O Senhor te abençoe e te guarde."
+    ],
+    [
+     "25",
+     "O Senhor faça resplandecer a sua face sobre ti e tenha compaixão de ti."
+    ],
+    [
+     "26",
+     "O Senhor volva o seu rosto para ti e te dê a paz."
+    ],
+    [
+     "27",
+     "Assim invocarão o meu nome sobre os filhos de Israel, e eu os abençoarei."
+    ]
+   ]
+  },
+  "leitura2": {
+   "titulo": "Leitura da Carta de São Paulo aos Gálatas",
+   "citacao": "Gálatas 4,4-7",
+   "versiculos": [
+    [
+     "4",
+     "Quando chegou a plenitude do tempo, Deus enviou o seu Filho, nascido de mulher, nascido sujeito à Lei,"
+    ],
+    [
+     "5",
+     "a fim de remir os que estavam debaixo da Lei, para que recebêssemos a adoção de filhos."
+    ],
+    [
+     "6",
+     "E, porque sois filhos, Deus mandou aos nossos corações o Espírito de seu Filho, que clama: Abá, Pai!"
+    ],
+    [
+     "7",
+     "Assim, já não és servo, mas filho. E, se és filho, és também herdeiro, por graça de Deus."
+    ]
+   ]
+  },
+  "evangelho": {
+   "titulo": "Proclamação do Evangelho de Jesus Cristo segundo Lucas",
+   "citacao": "Lucas 2,16-21",
+   "versiculos": [
+    [
+     "16",
+     "Os pastores foram com grande pressa a Belém, e acharam Maria e José, e o menino posto numa manjedoura."
+    ],
+    [
+     "17",
+     "Quando o viram, deram a conhecer o que lhes havia sido dito acerca deste menino."
+    ],
+    [
+     "18",
+     "E todos os que ouviram se admiraram do que os pastores lhes contavam."
+    ],
+    [
+     "19",
+     "Maria, porém, conservava todas estas coisas, meditando-as no fundo do seu coração."
+    ],
+    [
+     "20",
+     "E os pastores voltaram, glorificando e louvando a Deus por tudo o que tinham ouvido e visto, conforme lhes tinha sido dito."
+    ],
+    [
+     "21",
+     "Cumpridos os oito dias para ser circuncidado o menino, foi-lhe posto o nome de Jesus, como o anjo lhe tinha chamado, antes que fosse concebido no ventre de sua mãe."
+    ]
+   ]
+  }
+ }
+}

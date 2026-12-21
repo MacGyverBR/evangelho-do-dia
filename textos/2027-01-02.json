@@ -1,0 +1,88 @@
+{
+ "data": "2027-01-02",
+ "aprovado": true,
+ "indicacao": "Santos Basílio Magno e Gregório Nazianzeno",
+ "credito": "Texto: Bíblia Figueiredo, ed. Toma e Lê (tomaele.com.br), CC BY 4.0, adaptado",
+ "leituras": {
+  "leitura1": {
+   "titulo": "Leitura da Primeira Carta de São João",
+   "citacao": "1 João 2,22-28",
+   "versiculos": [
+    [
+     "22",
+     "Quem é mentiroso, senão aquele que nega que Jesus é o Cristo? Esse é o Anticristo, que nega o Pai e o Filho."
+    ],
+    [
+     "23",
+     "Todo aquele que nega o Filho não tem o Pai; quem confessa o Filho tem também o Pai."
+    ],
+    [
+     "24",
+     "Permaneça em vós o que ouvistes desde o princípio. Se isto permanecer em vós, também vós permanecereis no Filho e no Pai."
+    ],
+    [
+     "25",
+     "E esta é a promessa que ele nos fez: a vida eterna."
+    ],
+    [
+     "26",
+     "Eis o que julguei que vos devia escrever acerca daqueles que vos querem seduzir."
+    ],
+    [
+     "27",
+     "Quanto a vós, a unção que dele recebestes permanece em vós, e não tendes necessidade de que alguém vos ensine. Mas, como a sua unção vos ensina todas as coisas, e ela é verdade e não mentira, permanecei nele, como ela vos ensinou."
+    ],
+    [
+     "28",
+     "Sim, filhinhos, permanecei nele, para que, quando ele aparecer, tenhamos confiança e não sejamos confundidos por ele na sua vinda."
+    ]
+   ]
+  },
+  "evangelho": {
+   "titulo": "Proclamação do Evangelho de Jesus Cristo segundo João",
+   "citacao": "João 1,19-28",
+   "versiculos": [
+    [
+     "19",
+     "Este é o testemunho que deu João, quando os judeus lhe enviaram de Jerusalém sacerdotes e levitas a perguntar-lhe: Quem és tu?"
+    ],
+    [
+     "20",
+     "Ele confessou e não negou. Confessou: Eu não sou o Cristo."
+    ],
+    [
+     "21",
+     "Perguntaram-lhe: Quem és, então? És tu Elias? Ele respondeu: Não o sou. És tu o Profeta? E respondeu: Não."
+    ],
+    [
+     "22",
+     "Disseram-lhe então: Quem és tu, para que possamos dar resposta aos que nos enviaram? Que dizes de ti mesmo?"
+    ],
+    [
+     "23",
+     "Disse ele: Eu sou a voz do que clama no deserto: Endireitai o caminho do Senhor, como disse o profeta Isaías."
+    ],
+    [
+     "24",
+     "Ora, os que tinham sido enviados eram dos fariseus."
+    ],
+    [
+     "25",
+     "E lhe fizeram esta pergunta: Por que batizas, então, se tu não és o Cristo, nem Elias, nem o Profeta?"
+    ],
+    [
+     "26",
+     "João lhes respondeu: Eu batizo com água, mas no meio de vós está alguém que vós não conheceis."
+    ],
+    [
+     "27",
+     "É ele que há de vir depois de mim, e eu não sou digno de desatar a correia das suas sandálias."
+    ],
+    [
+     "28",
+     "Estas coisas se passaram em Betânia, do outro lado do Jordão, onde João estava batizando."
+    ]
+   ]
+  }
+ }
+}

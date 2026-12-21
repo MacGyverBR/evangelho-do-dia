@@ -1,0 +1,80 @@
+{
+ "data": "2026-12-26",
+ "aprovado": true,
+ "indicacao": "Santo Estêvão, primeiro mártir",
+ "credito": "Texto: Bíblia Figueiredo, ed. Toma e Lê (tomaele.com.br), CC BY 4.0, adaptado",
+ "leituras": {
+  "leitura1": {
+   "titulo": "Leitura dos Atos dos Apóstolos",
+   "citacao": "Atos 6,8-10; 7,54-59",
+   "versiculos": [
+    [
+     "8",
+     "Estêvão, cheio de graça e de fortaleza, fazia grandes prodígios e milagres entre o povo."
+    ],
+    [
+     "9",
+     "Alguns da sinagoga chamada dos Libertos, com cirenenses, alexandrinos e outros da Cilícia e da Ásia, levantaram-se para disputar com Estêvão."
+    ],
+    [
+     "10",
+     "Mas não podiam resistir à sabedoria e ao Espírito que nele falava."
+    ],
+    [
+     "54",
+     "Ao ouvirem tais palavras, enfureciam-se em seus corações e rangiam os dentes contra ele."
+    ],
+    [
+     "55",
+     "Mas ele, cheio do Espírito Santo, olhando para o céu, viu a glória de Deus, e Jesus, que estava de pé à direita de Deus."
+    ],
+    [
+     "56",
+     "E disse: Eis que vejo os céus abertos, e o Filho do Homem de pé à direita de Deus."
+    ],
+    [
+     "57",
+     "Levantando grandes gritos, eles taparam os ouvidos e, todos juntos, arremeteram com fúria contra ele."
+    ],
+    [
+     "58",
+     "Lançaram-no para fora da cidade e o apedrejavam. As testemunhas depuseram os seus mantos aos pés de um moço que se chamava Saulo."
+    ],
+    [
+     "59",
+     "E apedrejavam Estêvão, que orava e dizia: Senhor Jesus, recebe o meu espírito."
+    ]
+   ]
+  },
+  "evangelho": {
+   "titulo": "Proclamação do Evangelho de Jesus Cristo segundo Mateus",
+   "citacao": "Mateus 10,17-22",
+   "versiculos": [
+    [
+     "17",
+     "Guardai-vos dos homens, porque eles vos farão comparecer nos seus tribunais e vos farão açoitar nas suas sinagogas."
+    ],
+    [
+     "18",
+     "Por minha causa, sereis levados à presença de governadores e de reis, para dar testemunho a eles e aos gentios."
+    ],
+    [
+     "19",
+     "Quando vos entregarem, não vos inquieteis com o modo de falar, nem com o que haveis de dizer, porque naquela hora vos será inspirado o que deveis dizer."
+    ],
+    [
+     "20",
+     "Porque não sois vós que falais, mas é o Espírito de vosso Pai que fala em vós."
+    ],
+    [
+     "21",
+     "O irmão entregará à morte o irmão, e o pai, o filho; os filhos se levantarão contra os pais e lhes darão a morte."
+    ],
+    [
+     "22",
+     "E vós sereis odiados de todos por causa do meu nome; mas aquele que perseverar até o fim, esse será salvo."
+    ]
+   ]
+  }
+ }
+}

@@ -1,0 +1,178 @@
+{
+ "data": "2026-12-27",
+ "aprovado": true,
+ "indicacao": "Sagrada Família de Jesus, Maria e José",
+ "credito": "Texto: Bíblia Figueiredo, ed. Toma e Lê (tomaele.com.br), CC BY 4.0, adaptado",
+ "leituras": {
+  "leitura1": {
+   "titulo": "Leitura do Livro do Eclesiástico",
+   "citacao": "Eclesiástico 3,3-7.14-17a",
+   "versiculos": [
+    [
+     "3",
+     "Deus honrou o pai nos filhos e firmou sobre eles a autoridade da mãe."
+    ],
+    [
+     "4",
+     "Quem honra o seu pai alcança o perdão dos seus pecados, guarda-se de tornar a cair neles e será atendido na oração de todos os dias."
+    ],
+    [
+     "5",
+     "Quem honra a sua mãe é como quem ajunta um tesouro."
+    ],
+    [
+     "6",
+     "Quem honra o seu pai achará alegria nos seus filhos e será atendido no dia da sua oração."
+    ],
+    [
+     "7",
+     "Quem honra o seu pai viverá uma vida mais longa, e quem lhe obedece dará consolo à sua mãe."
+    ],
+    [
+     "14",
+     "Filho, ampara a velhice de teu pai e não lhe dês desgostos em sua vida."
+    ],
+    [
+     "15",
+     "Se lhe forem faltando as forças da mente, suporta-o com paciência, e não o desprezes em nenhum dia da sua vida, porque a caridade que tiveres com teu pai não ficará esquecida."
+    ],
+    [
+     "16",
+     "Ela te será contada em reparação dos teus pecados"
+    ],
+    [
+     "17",
+     "e, na justiça, servirá para edificar a tua casa."
+    ]
+   ]
+  },
+  "leitura2": {
+   "titulo": "Leitura da Carta de São Paulo aos Colossenses",
+   "citacao": "Colossenses 3,12-21",
+   "versiculos": [
+    [
+     "12",
+     "Como escolhidos de Deus, santos e amados, revesti-vos de entranhas de misericórdia, de bondade, de humildade, de mansidão, de paciência."
+    ],
+    [
+     "13",
+     "Sofrei-vos uns aos outros e perdoai-vos mutuamente, se alguém tem razão de queixa contra o outro. Assim como o Senhor vos perdoou, perdoai também vós."
+    ],
+    [
+     "14",
+     "Mas, sobre tudo isto, revesti-vos da caridade, que é o vínculo da perfeição."
+    ],
+    [
+     "15",
+     "Triunfe em vossos corações a paz de Cristo, para a qual fostes chamados num mesmo corpo. E sede agradecidos."
+    ],
+    [
+     "16",
+     "A palavra de Cristo more em vós abundantemente. Com toda a sabedoria, instruí-vos e aconselhai-vos uns aos outros. Com salmos, hinos e cânticos espirituais, louvai a Deus com gratidão em vossos corações."
+    ],
+    [
+     "17",
+     "Tudo quanto fizerdes, por palavra ou por obra, fazei-o em nome do Senhor Jesus Cristo, dando por ele graças a Deus Pai."
+    ],
+    [
+     "18",
+     "Mulheres, sede submissas a vossos maridos, como convém no Senhor."
+    ],
+    [
+     "19",
+     "Maridos, amai vossas mulheres e não as trateis com aspereza."
+    ],
+    [
+     "20",
+     "Filhos, obedecei em tudo a vossos pais, porque isto é agradável ao Senhor."
+    ],
+    [
+     "21",
+     "Pais, não irriteis os vossos filhos, para que não percam o ânimo."
+    ]
+   ]
+  },
+  "evangelho": {
+   "titulo": "Proclamação do Evangelho de Jesus Cristo segundo Lucas",
+   "citacao": "Lucas 2,22-40",
+   "versiculos": [
+    [
+     "22",
+     "Concluídos os dias da purificação, segundo a Lei de Moisés, levaram o menino a Jerusalém para o apresentarem ao Senhor,"
+    ],
+    [
+     "23",
+     "como está escrito na Lei do Senhor: Todo filho homem que for primogênito será consagrado ao Senhor."
+    ],
+    [
+     "24",
+     "E foram também oferecer em sacrifício, como manda a Lei do Senhor, um par de rolas ou dois pombinhos."
+    ],
+    [
+     "25",
+     "Havia então em Jerusalém um homem chamado Simeão. Este homem, justo e temente a Deus, esperava a consolação de Israel, e o Espírito Santo estava nele."
+    ],
+    [
+     "26",
+     "O Espírito Santo lhe havia revelado que ele não veria a morte sem ver primeiro o Cristo do Senhor."
+    ],
+    [
+     "27",
+     "Levado pelo Espírito, foi ao templo. E quando os pais trouxeram o menino Jesus, para cumprirem o que a Lei mandava a respeito dele,"
+    ],
+    [
+     "28",
+     "Simeão o tomou em seus braços e louvou a Deus, dizendo:"
+    ],
+    [
+     "29",
+     "Agora, Senhor, deixas ir em paz o teu servo, segundo a tua palavra,"
+    ],
+    [
+     "30",
+     "porque os meus olhos já viram o Salvador que nos deste,"
+    ],
+    [
+     "31",
+     "que preparaste diante da face de todos os povos:"
+    ],
+    [
+     "32",
+     "luz para ser revelada aos gentios e glória do teu povo, Israel."
+    ],
+    [
+     "33",
+     "Seu pai e sua mãe estavam admirados das coisas que dele se diziam."
+    ],
+    [
+     "34",
+     "Simeão os abençoou e disse a Maria, sua mãe: Eis que este menino está posto para queda e para ressurgimento de muitos em Israel, e para ser um sinal de contradição."
+    ],
+    [
+     "35",
+     "E a ti, uma espada traspassará a tua alma. Assim se descobrirão os pensamentos escondidos em muitos corações."
+    ],
+    [
+     "36",
+     "Havia também uma profetisa chamada Ana, filha de Fanuel, da tribo de Aser. Era de idade muito avançada e tinha vivido sete anos com seu marido, desde que se casou."
+    ],
+    [
+     "37",
+     "Ficou depois viúva e chegara aos oitenta e quatro anos. Não se afastava do templo, servindo a Deus de dia e de noite, em jejuns e orações."
+    ],
+    [
+     "38",
+     "Chegando ela nessa mesma hora, dava graças a Deus e falava do menino a todos os que esperavam a redenção de Jerusalém."
+    ],
+    [
+     "39",
+     "Depois de cumprirem tudo o que mandava a Lei do Senhor, voltaram à Galileia, para Nazaré, sua cidade."
+    ],
+    [
+     "40",
+     "E o menino crescia e se fortalecia, cheio de sabedoria, e a graça de Deus estava com ele."
+    ]
+   ]
+  }
+ }
+}

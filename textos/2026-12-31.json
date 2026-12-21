@@ -1,0 +1,108 @@
+{
+ "data": "2026-12-31",
+ "aprovado": true,
+ "indicacao": "7º dia na Oitava do Natal",
+ "credito": "Texto: Bíblia Figueiredo, ed. Toma e Lê (tomaele.com.br), CC BY 4.0, adaptado",
+ "leituras": {
+  "leitura1": {
+   "titulo": "Leitura da Primeira Carta de São João",
+   "citacao": "1 João 2,18-21",
+   "versiculos": [
+    [
+     "18",
+     "Filhinhos, é chegada a última hora. Ouvistes dizer que o Anticristo vem, e já agora há muitos anticristos; por isso conhecemos que é chegada a última hora."
+    ],
+    [
+     "19",
+     "Eles saíram do meio de nós, mas não eram dos nossos. Se tivessem sido dos nossos, teriam ficado conosco. Mas isto aconteceu para que se conhecesse que nem todos são dos nossos."
+    ],
+    [
+     "20",
+     "Vós, porém, tendes a unção do Santo, e todos tendes o conhecimento."
+    ],
+    [
+     "21",
+     "Eu não vos escrevi como a quem ignora a verdade, mas como a quem a conhece e sabe que da verdade não vem nenhuma mentira."
+    ]
+   ]
+  },
+  "evangelho": {
+   "titulo": "Proclamação do Evangelho de Jesus Cristo segundo João",
+   "citacao": "João 1,1-18",
+   "versiculos": [
+    [
+     "1",
+     "No princípio era o Verbo, e o Verbo estava com Deus, e o Verbo era Deus."
+    ],
+    [
+     "2",
+     "Ele estava no princípio com Deus."
+    ],
+    [
+     "3",
+     "Todas as coisas foram feitas por ele, e nada do que foi feito, foi feito sem ele."
+    ],
+    [
+     "4",
+     "Nele estava a vida, e a vida era a luz dos homens."
+    ],
+    [
+     "5",
+     "A luz resplandece nas trevas, e as trevas não a venceram."
+    ],
+    [
+     "6",
+     "Houve um homem enviado por Deus, que se chamava João."
+    ],
+    [
+     "7",
+     "Este veio como testemunha, para dar testemunho da luz, a fim de que todos cressem por meio dele."
+    ],
+    [
+     "8",
+     "Ele não era a luz, mas veio para dar testemunho da luz."
+    ],
+    [
+     "9",
+     "Esta era a luz verdadeira, que, vindo ao mundo, ilumina todo homem."
+    ],
+    [
+     "10",
+     "Estava no mundo, e o mundo foi feito por ele, e o mundo não o conheceu."
+    ],
+    [
+     "11",
+     "Veio para o que era seu, e os seus não o receberam."
+    ],
+    [
+     "12",
+     "Mas a todos os que o receberam, aos que creem no seu nome, deu ele o poder de se tornarem filhos de Deus."
+    ],
+    [
+     "13",
+     "Estes não nasceram do sangue, nem da vontade da carne, nem da vontade do homem, mas de Deus."
+    ],
+    [
+     "14",
+     "E o Verbo se fez carne e habitou entre nós. E nós vimos a sua glória, glória como de Filho unigênito do Pai, cheio de graça e de verdade."
+    ],
+    [
+     "15",
+     "João dá testemunho dele e clama, dizendo: Este era aquele de quem eu disse: O que há de vir depois de mim passou à minha frente, porque existia antes de mim."
+    ],
+    [
+     "16",
+     "Todos nós participamos da sua plenitude, e recebemos graça por graça."
+    ],
+    [
+     "17",
+     "Porque a Lei foi dada por Moisés; a graça e a verdade vieram por Jesus Cristo."
+    ],
+    [
+     "18",
+     "Ninguém jamais viu a Deus. O Filho unigênito, que está no seio do Pai, foi quem o deu a conhecer."
+    ]
+   ]
+  }
+ }
+}

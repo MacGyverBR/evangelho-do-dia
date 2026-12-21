@@ -1,0 +1,76 @@
+{
+ "data": "2026-12-28",
+ "aprovado": true,
+ "indicacao": "Santos Inocentes, mártires",
+ "credito": "Texto: Bíblia Figueiredo, ed. Toma e Lê (tomaele.com.br), CC BY 4.0, adaptado",
+ "leituras": {
+  "leitura1": {
+   "titulo": "Leitura da Primeira Carta de São João",
+   "citacao": "1 João 1,5 – 2,2",
+   "versiculos": [
+    [
+     "5",
+     "Esta é a mensagem que ouvimos de Jesus Cristo e que vos anunciamos: Deus é luz, e não há nele treva alguma."
+    ],
+    [
+     "6",
+     "Se dissermos que temos comunhão com ele e andarmos nas trevas, mentimos e não seguimos a verdade."
+    ],
+    [
+     "7",
+     "Mas, se andarmos na luz, como ele mesmo está na luz, temos comunhão uns com os outros, e o sangue de Jesus Cristo, seu Filho, nos purifica de todo pecado."
+    ],
+    [
+     "8",
+     "Se dissermos que não temos pecado, enganamos a nós mesmos, e a verdade não está em nós."
+    ],
+    [
+     "9",
+     "Se confessarmos os nossos pecados, ele é fiel e justo para nos perdoar e nos purificar de toda a iniquidade."
+    ],
+    [
+     "10",
+     "Se dissermos que não pecamos, fazemos dele um mentiroso, e a sua palavra não está em nós."
+    ],
+    [
+     "1",
+     "Filhinhos meus, eu vos escrevo estas coisas para que não pequeis. Mas, se alguém pecar, temos por advogado junto do Pai Jesus Cristo, o Justo."
+    ],
+    [
+     "2",
+     "Ele é a propiciação pelos nossos pecados, e não somente pelos nossos, mas também pelos de todo o mundo."
+    ]
+   ]
+  },
+  "evangelho": {
+   "titulo": "Proclamação do Evangelho de Jesus Cristo segundo Mateus",
+   "citacao": "Mateus 2,13-18",
+   "versiculos": [
+    [
+     "13",
+     "Depois que os magos partiram, um anjo do Senhor apareceu em sonhos a José e lhe disse: Levanta-te, toma o menino e sua mãe, foge para o Egito e fica lá até que eu te avise, porque Herodes há de buscar o menino para o matar."
+    ],
+    [
+     "14",
+     "José levantou-se, tomou de noite o menino e sua mãe, e retirou-se para o Egito."
+    ],
+    [
+     "15",
+     "E ali esteve até a morte de Herodes, para se cumprir o que o Senhor tinha dito pelo profeta: Do Egito chamei o meu filho."
+    ],
+    [
+     "16",
+     "Herodes, vendo que tinha sido iludido pelos magos, ficou muito irado e mandou matar todos os meninos de Belém e de todos os seus arredores, de dois anos para baixo, segundo o tempo que tinha averiguado dos magos."
+    ],
+    [
+     "17",
+     "Então se cumpriu o que estava anunciado pelo profeta Jeremias:"
+    ],
+    [
+     "18",
+     "Em Ramá se ouviu um clamor, um choro e um grande lamento: era Raquel chorando os seus filhos, sem admitir consolação, porque já não existem."
+    ]
+   ]
+  }
+ }
+}

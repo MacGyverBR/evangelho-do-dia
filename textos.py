@@ -1,4 +1,5 @@
-"""Leituras preparadas e aprovadas: textos/AAAA-MM-DD.json. Sem "aprovado": true, nada é publicado."""
+"""Leituras preparadas e aprovadas: textos/AAAA-MM-DD.json. Sem "aprovado": true, nada é publicado.
+Cada lote é comparado, versículo a versículo, com a liturgia do Vatican News antes de ser liberado."""
 from __future__ import annotations
 
 import json

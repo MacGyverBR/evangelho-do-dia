@@ -1,0 +1,122 @@
+{
+ "data": "2026-12-25",
+ "aprovado": true,
+ "indicacao": "Solenidade do Natal do Senhor",
+ "credito": "Texto: Bíblia Figueiredo, ed. Toma e Lê (tomaele.com.br), CC BY 4.0, adaptado",
+ "leituras": {
+  "leitura1": {
+   "titulo": "Leitura do Livro do Profeta Isaías",
+   "citacao": "Isaías 9,1-6",
+   "versiculos": [
+    [
+     "1",
+     "O povo que andava em trevas viu uma grande luz; para os que habitavam na região da sombra da morte, nasceu o dia."
+    ],
+    [
+     "2",
+     "Multiplicaste o teu povo e aumentaste a sua alegria. Eles se alegram diante de ti como os que se alegram no tempo da colheita, como exultam os vencedores quando repartem os despojos."
+    ],
+    [
+     "3",
+     "Porque tu quebraste o jugo que pesava sobre ele, a vara que lhe feria os ombros e o cetro do seu opressor, como fizeste no dia de Madiã."
+    ],
+    [
+     "4",
+     "Porque toda bota de guerra que marchava com tumulto e toda veste manchada de sangue serão entregues às chamas e se tornarão pasto do fogo."
+    ],
+    [
+     "5",
+     "Porque um menino nasceu para nós, um filho nos foi dado. Foi posto o principado sobre o seu ombro, e ele será chamado Conselheiro admirável, Deus forte, Pai do século futuro, Príncipe da paz."
+    ],
+    [
+     "6",
+     "O seu império se estenderá cada vez mais, e a paz não terá fim. Ele se assentará sobre o trono de Davi e sobre o seu reino, para o firmar e fortalecer no direito e na justiça, desde agora e para sempre. Fará isto o zelo do Senhor dos exércitos."
+    ]
+   ]
+  },
+  "leitura2": {
+   "titulo": "Leitura da Carta de São Paulo a Tito",
+   "citacao": "Tito 2,11-14",
+   "versiculos": [
+    [
+     "11",
+     "A graça de Deus, fonte de salvação, apareceu a todos os homens,"
+    ],
+    [
+     "12",
+     "ensinando-nos a renunciar à impiedade e às paixões mundanas, e a viver neste século com sobriedade, justiça e piedade,"
+    ],
+    [
+     "13",
+     "aguardando a bem-aventurada esperança e a vinda gloriosa do nosso grande Deus e Salvador, Jesus Cristo."
+    ],
+    [
+     "14",
+     "Ele se deu a si mesmo por nós, para nos remir de toda a iniquidade e purificar para si um povo que seja seu, zeloso das boas obras."
+    ]
+   ]
+  },
+  "evangelho": {
+   "titulo": "Proclamação do Evangelho de Jesus Cristo segundo Lucas",
+   "citacao": "Lucas 2,1-14",
+   "versiculos": [
+    [
+     "1",
+     "Naqueles dias, saiu um edito de César Augusto, mandando que se alistasse todo o mundo."
+    ],
+    [
+     "2",
+     "Este primeiro alistamento foi feito quando Quirino governava a Síria."
+    ],
+    [
+     "3",
+     "E iam todos alistar-se, cada um à sua cidade."
+    ],
+    [
+     "4",
+     "José também subiu da Galileia, da cidade de Nazaré, à Judeia, à cidade de Davi, chamada Belém, porque era da casa e da família de Davi,"
+    ],
+    [
+     "5",
+     "para se alistar com Maria, sua esposa, que estava grávida."
+    ],
+    [
+     "6",
+     "Estando eles ali, completaram-se os dias em que ela havia de dar à luz."
+    ],
+    [
+     "7",
+     "E deu à luz o seu filho primogênito, e o enfaixou e o reclinou numa manjedoura, porque não havia lugar para eles na estalagem."
+    ],
+    [
+     "8",
+     "Havia naquela mesma região uns pastores que velavam nos campos e se revezavam nas vigílias da noite, para guardar o seu rebanho."
+    ],
+    [
+     "9",
+     "E eis que um anjo do Senhor se apresentou junto deles, e a glória do Senhor os cercou de luz, e eles tiveram grande temor."
+    ],
+    [
+     "10",
+     "Mas o anjo lhes disse: Não temais! Eis que venho anunciar-vos um grande gozo, que será para todo o povo:"
+    ],
+    [
+     "11",
+     "hoje, na cidade de Davi, vos nasceu o Salvador, que é o Cristo Senhor."
+    ],
+    [
+     "12",
+     "E este é o sinal para o reconhecerdes: achareis um menino envolto em panos e posto numa manjedoura."
+    ],
+    [
+     "13",
+     "E subitamente apareceu com o anjo uma multidão da milícia celestial, que louvava a Deus, dizendo:"
+    ],
+    [
+     "14",
+     "Glória a Deus no mais alto dos céus, e paz na terra aos homens de boa vontade."
+    ]
+   ]
+  }
+ }
+}

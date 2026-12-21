@@ -1,0 +1,84 @@
+{
+ "data": "2026-12-23",
+ "aprovado": true,
+ "indicacao": "Quarta-feira, 4ª Semana do Advento",
+ "credito": "Texto: Bíblia Figueiredo, ed. Toma e Lê (tomaele.com.br), CC BY 4.0, adaptado",
+ "leituras": {
+  "leitura1": {
+   "titulo": "Leitura da Profecia de Malaquias",
+   "citacao": "Malaquias 3,1-4.23-24",
+   "versiculos": [
+    [
+     "1",
+     "Eis que eu envio o meu anjo, e ele preparará o caminho diante da minha face. E logo virá ao seu templo o Dominador que vós buscais, o anjo da aliança que vós desejais. Ei-lo que vem, diz o Senhor dos exércitos."
+    ],
+    [
+     "2",
+     "Quem poderá suportar o dia da sua vinda? Quem ficará de pé quando ele aparecer? Porque ele será como o fogo que derrete os metais e como o sabão dos lavadeiros."
+    ],
+    [
+     "3",
+     "Ele se assentará como quem funde e refina a prata; purificará os filhos de Levi e os refinará como o ouro e como a prata, e eles oferecerão sacrifícios ao Senhor com justiça."
+    ],
+    [
+     "4",
+     "Então o sacrifício de Judá e de Jerusalém será agradável ao Senhor, como nos séculos passados e nos primeiros anos."
+    ],
+    [
+     "23",
+     "Eis que eu vos enviarei o profeta Elias, antes que venha o dia grande e terrível do Senhor."
+    ],
+    [
+     "24",
+     "Ele converterá o coração dos pais aos filhos, e o coração dos filhos a seus pais, para que eu não venha ferir a terra com a maldição."
+    ]
+   ]
+  },
+  "evangelho": {
+   "titulo": "Proclamação do Evangelho de Jesus Cristo segundo Lucas",
+   "citacao": "Lucas 1,57-66",
+   "versiculos": [
+    [
+     "57",
+     "Chegou para Isabel o tempo de dar à luz, e ela teve um filho."
+    ],
+    [
+     "58",
+     "Os seus vizinhos e parentes ouviram que o Senhor lhe tinha mostrado a sua grande misericórdia, e se alegravam com ela."
+    ],
+    [
+     "59",
+     "No oitavo dia, vieram circuncidar o menino e queriam dar-lhe o nome de seu pai, Zacarias."
+    ],
+    [
+     "60",
+     "Mas sua mãe respondeu: De modo nenhum! Ele será chamado João."
+    ],
+    [
+     "61",
+     "Disseram-lhe: Ninguém há na tua família que tenha este nome."
+    ],
+    [
+     "62",
+     "E perguntavam por acenos ao pai do menino como queria que ele se chamasse."
+    ],
+    [
+     "63",
+     "Ele pediu uma tabuinha e escreveu: João é o seu nome. E todos ficaram admirados."
+    ],
+    [
+     "64",
+     "Logo se abriu a sua boca, soltou-se a sua língua, e ele falava, bendizendo a Deus."
+    ],
+    [
+     "65",
+     "O temor se apoderou de todos os vizinhos, e todas estas coisas eram contadas por todas as montanhas da Judeia."
+    ],
+    [
+     "66",
+     "Todos os que as ouviam as guardavam no coração, dizendo: Quem virá a ser este menino? Porque a mão do Senhor estava com ele."
+    ]
+   ]
+  }
+ }
+}
