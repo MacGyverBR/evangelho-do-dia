@@ -411,6 +411,7 @@ def cmd_limpar_fotos(args) -> int:
     print(sorted(Counter((f["created_time"][:10], f.get("width"), f.get("height")) for f in alvo).items()))
     if args.simular:
         _folha_de_contato([f["picture"] for f in alvo], SAIDA / "fotos-antigas.png")
+        hospedar([SAIDA / "fotos-antigas.png"])
         return 0
     if len(alvo) != int(os.environ.get("LIMPAR_QUANTAS") or -1):
         print("ERRO: o número de imagens não é o conferido; nada foi apagado", file=sys.stderr)
