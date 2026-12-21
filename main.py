@@ -381,6 +381,37 @@ def _verificar() -> int:
     return 0
 
 
+def cmd_limpar_fotos(args) -> int:
+    """Apaga da Página as imagens dos posts antigos (publicadas de 01 a 20/12/2026).
+    Nunca toca nos álbuns de perfil e de capa. Com --simular, só lista."""
+    fb = _facebook()
+    protegidas = set()
+    for a in fb.listar("albums", fields="id,name,type"):
+        if a.get("type") in ("profile", "cover"):
+            protegidas |= {f["id"] for f in fb.listar(f"{a['id']}/photos", raiz=True, fields="id")}
+            print(f"mantido: álbum {a['name']} ({a['type']})")
+    if len(protegidas) < 2:
+        print("ERRO: não localizei as fotos de perfil e de capa; nada foi apagado", file=sys.stderr)
+        return 1
+    alvo = [f for f in fb.listar("photos", type="uploaded", fields="id,created_time")
+            if f["id"] not in protegidas and "2026-12-01" <= f["created_time"][:10] <= "2026-12-20"]
+    print(f"{len(alvo)} imagens antigas; {len(protegidas)} protegidas")
+    if args.simular:
+        return 0
+    if len(alvo) > 90:
+        print("ERRO: mais imagens do que o esperado; nada foi apagado", file=sys.stderr)
+        return 1
+    falhas = 0
+    for f in alvo:
+        try:
+            fb._req("DELETE", f["id"])
+        except Exception as e:
+            print(f"não apaguei {f['id']}: {e}", file=sys.stderr)
+            falhas += 1
+    print(f"apagadas: {len(alvo) - falhas}; falhas: {falhas}")
+    return 1 if falhas else 0
+
+
 def cmd_testar_reels(args) -> int:
     """Diagnóstico: envia variantes do Reels do Evangelho SEM publicar e diz quais a Meta aceita."""
     ig = Instagram(os.environ.get("IG_TOKEN", ""), os.environ.get("IG_USER_ID") or None,
@@ -411,7 +442,7 @@ def cmd_testar_reels(args) -> int:
 
 def main() -> int:
     p = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
-    p.add_argument("comando", choices=["gerar", "ciclo", "agenda", "refazer", "verificar", "testar-reels"])
+    p.add_argument("comando", choices=["gerar", "ciclo", "agenda", "refazer", "verificar", "testar-reels", "limpar-fotos"])
     p.add_argument("--secao", default="todas", choices=["todas", *SECOES])
     p.add_argument("--data", type=lambda s: date.fromisoformat(s) if s else hoje(), default="")
     p.add_argument("--simular", action="store_true", help="não hospeda nem publica")
@@ -419,7 +450,7 @@ def main() -> int:
     if isinstance(args.data, str):
         args.data = hoje()
     return {"gerar": cmd_gerar, "ciclo": cmd_ciclo, "agenda": cmd_agenda, "verificar": cmd_verificar,
-            "testar-reels": cmd_testar_reels, "refazer": cmd_refazer}[args.comando](args)
+            "testar-reels": cmd_testar_reels, "limpar-fotos": cmd_limpar_fotos, "refazer": cmd_refazer}[args.comando](args)
 
 
 if __name__ == "__main__":

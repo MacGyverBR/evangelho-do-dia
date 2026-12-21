@@ -9,7 +9,7 @@ on:
       secao:
         description: "Seção (verificar = só testa o token)"
         type: choice
-        options: [agenda, todas, leitura1, salmo, leitura2, evangelho, verificar, testar-reels]
+        options: [agenda, todas, leitura1, salmo, leitura2, evangelho, verificar, testar-reels, limpar-fotos]
         default: todas
       data:
         description: "Data AAAA-MM-DD (vazio = hoje)"
@@ -78,6 +78,10 @@ jobs:
         run: |
           if [ "${{ steps.plano.outputs.secao }}" = "verificar" ]; then python main.py verificar; exit $?; fi
           if [ "${{ steps.plano.outputs.secao }}" = "testar-reels" ]; then python main.py testar-reels; exit $?; fi
+          if [ "${{ steps.plano.outputs.secao }}" = "limpar-fotos" ]; then
+            if [ "${{ inputs.simular }}" = "true" ]; then python main.py limpar-fotos --simular; else python main.py limpar-fotos; fi
+            exit $?
+          fi
           if [ "${{ steps.plano.outputs.secao }}" = "agenda" ]; then
             if [ "${{ inputs.simular }}" = "true" ]; then python main.py agenda --simular; else python main.py agenda; fi
             exit $?
