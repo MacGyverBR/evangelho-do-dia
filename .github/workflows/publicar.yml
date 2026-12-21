@@ -74,6 +74,7 @@ jobs:
           IG_TOKEN: ${{ secrets.IG_TOKEN }}
           IG_USER_ID: ${{ secrets.IG_USER_ID }}
           PUBLICAR_FACEBOOK: "1"         # "1" = também posta na Página do Facebook
+          LIMPAR_QUANTAS: "110"          # imagens antigas conferidas em 21/12/2026
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
         run: |
           if [ "${{ steps.plano.outputs.secao }}" = "verificar" ]; then python main.py verificar; exit $?; fi
