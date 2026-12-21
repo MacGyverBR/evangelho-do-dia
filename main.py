@@ -381,6 +381,17 @@ def _verificar() -> int:
     return 0
 
 
+def _folha_de_contato(urls: list[str], destino: Path) -> None:
+    import io
+    from PIL import Image
+    folha = Image.new("RGB", (14 * 130, -(-len(urls) // 14) * 163))
+    for i, u in enumerate(urls):
+        with urllib.request.urlopen(u, timeout=60) as r:
+            folha.paste(Image.open(io.BytesIO(r.read())).convert("RGB").resize((128, 160)), (i % 14 * 130, i // 14 * 163))
+    destino.parent.mkdir(parents=True, exist_ok=True)
+    folha.save(destino)
+
+
 def cmd_limpar_fotos(args) -> int:
     """Apaga da Página as imagens dos posts antigos (publicadas de 01 a 20/12/2026).
     Nunca toca nos álbuns de perfil e de capa. Com --simular, só lista."""
@@ -393,13 +404,16 @@ def cmd_limpar_fotos(args) -> int:
     if len(protegidas) < 2:
         print("ERRO: não localizei as fotos de perfil e de capa; nada foi apagado", file=sys.stderr)
         return 1
-    alvo = [f for f in fb.listar("photos", type="uploaded", fields="id,created_time")
+    alvo = [f for f in fb.listar("photos", type="uploaded", fields="id,created_time,width,height,picture")
             if f["id"] not in protegidas and "2026-12-01" <= f["created_time"][:10] <= "2026-12-20"]
     print(f"{len(alvo)} imagens antigas; {len(protegidas)} protegidas")
+    from collections import Counter
+    print(sorted(Counter((f["created_time"][:10], f.get("width"), f.get("height")) for f in alvo).items()))
     if args.simular:
+        _folha_de_contato([f["picture"] for f in alvo], SAIDA / "fotos-antigas.png")
         return 0
-    if len(alvo) > 90:
-        print("ERRO: mais imagens do que o esperado; nada foi apagado", file=sys.stderr)
+    if len(alvo) != int(os.environ.get("LIMPAR_QUANTAS") or -1):
+        print("ERRO: o número de imagens não é o conferido; nada foi apagado", file=sys.stderr)
         return 1
     falhas = 0
     for f in alvo:
