@@ -1,4 +1,4 @@
-"""Evangelho do Dia -> Instagram.
+"""Evangelho do Dia -> Reels narrado no Instagram e no Facebook.
 
 Uso:
   python main.py gerar  [--secao todas|leitura1|leitura2|evangelho] [--data AAAA-MM-DD]
@@ -31,6 +31,7 @@ from pathlib import Path
 import cards
 import liturgia
 import narracao
+import textos
 from instagram import Instagram
 
 RAIZ = Path(__file__).parent
@@ -40,6 +41,7 @@ SECOES = ["leitura1", "salmo", "leitura2", "evangelho"]  # ordem da liturgia
 BRASILIA = timezone(timedelta(hours=-3))  # sem horário de verão desde 2019
 LIMITE_LEGENDA = 2200
 REELS = os.environ.get("PUBLICAR_REELS", "1") != "0"   # além do carrossel, publica um Reels narrado
+CARROSSEL = os.environ.get("PUBLICAR_CARROSSEL", "0") == "1"  # versão escrita separada (desligada: o Reels já traz o texto)
 FACEBOOK = os.environ.get("PUBLICAR_FACEBOOK", "0") == "1"  # também posta na Página do Facebook
 
 HASHTAGS = {
@@ -71,7 +73,7 @@ def legenda(leit: liturgia.Leitura, lit: liturgia.Liturgia) -> str:
                   f"{lit.indicacao}\n\n"
                   f"{leit.titulo} ({leit.citacao})\n\n")
         final = (f"\n\n{'Palavra da Salvação.' if evangelho else 'Palavra do Senhor.'}\n\n"
-                 f"Fonte: Vatican News (vaticannews.va)\n"
+                 f"{lit.credito}\n"
                  f"{HASHTAGS['evangelho' if evangelho else 'leitura']}")
     separador = "\n\n" if leit.salmo else " "  # no Salmo, uma estrofe por parágrafo
     espaco = LIMITE_LEGENDA - len(cabeca) - len(final) - 40
@@ -79,7 +81,7 @@ def legenda(leit: liturgia.Leitura, lit: liturgia.Liturgia) -> str:
     for v in leit.versiculos:
         trecho = (separador if corpo else "") + v.texto
         if len(corpo) + len(trecho) > espaco:
-            corpo += " […] (texto completo no carrossel)"
+            corpo += " […] (texto completo no vídeo)"
             break
         corpo += trecho
     return cabeca + corpo + final
@@ -171,7 +173,7 @@ def _esperar_disponivel(url: str, limite: int = 120) -> None:
 # ------------------------------------------------------------- comandos
 
 def cmd_gerar(args) -> int:
-    lit = liturgia.baixar(args.data)
+    lit = textos.carregar(args.data, exigir_aprovacao=False)
     for secao in (SECOES if args.secao == "todas" else [args.secao]):
         r = gerar_secao(lit, secao)
         if not r:
@@ -190,7 +192,7 @@ def _facebook():
 
 def cmd_ciclo(args) -> int:
     estado = ler_estado()
-    lit = liturgia.baixar(args.data)
+    lit = textos.carregar(args.data, exigir_aprovacao=not args.simular)
     ig = fb = None
     falhas = 0
     if not args.simular:
@@ -206,12 +208,12 @@ def cmd_ciclo(args) -> int:
     for secao in (SECOES if args.secao == "todas" else [args.secao]):
         chave = f"{lit.data.isoformat()}/{secao}"
         # o que falta publicar nesta seção (cada item é registrado à parte, para a repescagem)
-        falta = {"ig": chave not in estado,
+        falta = {"ig": CARROSSEL and chave not in estado,
                  "ig_reels": REELS and f"{chave}/reels" not in estado,
-                 "fb": FACEBOOK and f"{chave}/fb" not in estado,
+                 "fb": FACEBOOK and CARROSSEL and f"{chave}/fb" not in estado,
                  "fb_reels": FACEBOOK and REELS and f"{chave}/fb-reels" not in estado}
         if not any(falta.values()):
-            print(f"[{secao}] já publicado: {estado[chave].get('link')}")
+            print(f"[{secao}] já publicado: {(estado.get(chave + '/reels') or estado.get(chave) or {}).get('link')}")
             continue
         r = gerar_secao(lit, secao)
         if not r:
@@ -270,6 +272,34 @@ def cmd_ciclo(args) -> int:
         if fb and video and falta["fb_reels"]:
             registrar("Reels do Facebook", "/fb-reels", lambda: fb.publicar_reels_url(link_video(), texto),
                       fb.link_reels)
+    return 1 if falhas else 0
+
+
+# Horário de Brasília de cada seção. Para voltar com o Salmo: ("00:15", "salmo").
+AGENDA = [("00:05", "leitura1"), ("00:20", "leitura2"), ("00:35", "evangelho")]
+
+
+def dia_da_agenda(agora: datetime) -> date:
+    """Execução iniciada à noite prepara o dia seguinte; de madrugada ou de manhã, o próprio dia."""
+    return agora.date() + timedelta(days=1 if agora.hour >= 18 else 0)
+
+
+def cmd_agenda(args) -> int:
+    """Um processo só para o dia: começa antes da meia-noite e espera a hora certa de cada post,
+    para que o atraso do agendador do GitHub não atrase as publicações."""
+    dia, falhas = dia_da_agenda(datetime.now(BRASILIA)), 0
+    for hora, secao in AGENDA:
+        h, m = map(int, hora.split(":"))
+        alvo = datetime(dia.year, dia.month, dia.day, h, m, tzinfo=BRASILIA)
+        espera = (alvo - datetime.now(BRASILIA)).total_seconds()
+        if espera > 0 and not args.simular:
+            print(f"[{secao}] aguardando {alvo:%d/%m %H:%M}", flush=True)
+            time.sleep(espera)
+        try:
+            falhas += cmd_ciclo(argparse.Namespace(secao=secao, data=dia, simular=args.simular))
+        except Exception as e:  # uma seção com problema não derruba as outras
+            print(f"[{secao}] ERRO: {e}", file=sys.stderr)
+            falhas += 1
     return 1 if falhas else 0
 
 
@@ -332,7 +362,7 @@ def cmd_testar_reels(args) -> int:
     """Diagnóstico: envia variantes do Reels do Evangelho SEM publicar e diz quais a Meta aceita."""
     ig = Instagram(os.environ.get("IG_TOKEN", ""), os.environ.get("IG_USER_ID") or None,
                    os.environ.get("IG_API_VERSAO", "v23.0"))
-    lit = liturgia.baixar(args.data)
+    lit = textos.carregar(args.data, exigir_aprovacao=False)
     arquivos, _ = gerar_secao(lit, "evangelho")
     pasta = arquivos[0].parent
     original = narracao.montar_reels(lit.secao("evangelho"), arquivos, pasta / "reels.mp4")
@@ -358,14 +388,14 @@ def cmd_testar_reels(args) -> int:
 
 def main() -> int:
     p = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
-    p.add_argument("comando", choices=["gerar", "ciclo", "refazer", "verificar", "testar-reels"])
+    p.add_argument("comando", choices=["gerar", "ciclo", "agenda", "refazer", "verificar", "testar-reels"])
     p.add_argument("--secao", default="todas", choices=["todas", *SECOES])
     p.add_argument("--data", type=lambda s: date.fromisoformat(s) if s else hoje(), default="")
     p.add_argument("--simular", action="store_true", help="não hospeda nem publica")
     args = p.parse_args()
     if isinstance(args.data, str):
         args.data = hoje()
-    return {"gerar": cmd_gerar, "ciclo": cmd_ciclo, "verificar": cmd_verificar,
+    return {"gerar": cmd_gerar, "ciclo": cmd_ciclo, "agenda": cmd_agenda, "verificar": cmd_verificar,
             "testar-reels": cmd_testar_reels, "refazer": cmd_refazer}[args.comando](args)
 
 

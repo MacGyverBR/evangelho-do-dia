@@ -1,13 +1,11 @@
 # Evangelho do Dia → Instagram (custo zero)
 
-Publica todo dia, no @evangelhododiabrasil, carrosséis com a **Primeira Leitura**,
-a **Segunda Leitura** (domingos e solenidades) e o **Evangelho**, um versículo por card,
-extraídos de `vaticannews.va/pt/palavra-do-dia/AAAA/MM/DD.html`.
+Publica todo dia, no **@evangelhododiabrasil** (Instagram e Facebook), um **Reels narrado** por leitura: Primeira Leitura, Segunda Leitura (domingos e solenidades) e Evangelho, com as páginas passando junto com a voz. O carrossel escrito está desligado (`PUBLICAR_CARROSSEL=1` religa). Estilos em `estilos.py`: Iluminura nos dias comuns, Vitral em domingos e solenidades, Bíblia antiga na Quaresma.
 
 ## Como funciona
 
 ```
-GitHub Actions (cron) ─► liturgia.py  baixa a página do dia e separa os versículos
+cron-job.org ─► GitHub Actions ─► liturgia.py  baixa a página do dia e separa os versículos
                        ─► cards.py     gera JPEGs 1080×1350 (capa + versículos + encerramento)
                        ─► main.py      envia as imagens para a branch "imagens" (URL pública)
                        ─► instagram.py publica o carrossel pela API oficial
@@ -17,13 +15,18 @@ GitHub Actions (cron) ─► liturgia.py  baixa a página do dia e separa os ver
 | Horário (Brasília) | O que publica |
 |---|---|
 | 00:05 | Primeira Leitura |
-| 00:15 | Salmo Responsorial |
-| 00:25 | Segunda Leitura (se houver) |
+| 00:20 | Segunda Leitura (se houver) |
 | 00:35 | Evangelho |
-| 05:07 e 08:07 | Repescagem do que tiver falhado |
+| 05:07 | Repescagem do que tiver falhado |
+
+A partida é dada pelo cron-job.org às 00:05 (ver `GATILHO.md`); o processo espera a hora de cada post (`AGENDA` em `main.py`).
 
 Os horários ficam em `.github/workflows/publicar.yml` (em UTC, ou seja, +3h).
 Carrossel: até 10 cards; quando há mais versículos, eles são agrupados.
+
+## Textos
+
+As leituras ficam em `textos/AAAA-MM-DD.json`, preparadas a partir da Bíblia Figueiredo, edição Toma e Lê (tomaele.com.br, CC BY 4.0), com adaptação da linguagem. **Só é publicado o arquivo com `"aprovado": true`.** O texto do Vatican News não é usado: exige autorização escrita.
 
 ## Testar no computador
 
@@ -63,8 +66,7 @@ Os cards e a legenda ficam em `saida/AAAA-MM-DD/<seção>/`.
 
 ## Observações
 
-- **Direitos**: o texto litúrgico e o site têm direitos autorais (© Dicasterium pro
+- **Direitos**: tradução do Pe. Figueiredo em domínio público; edição digital CC BY 4.0, com crédito na legenda.
   Communicatione; a tradução litúrgica no Brasil costuma ser da CNBB). Os posts citam a fonte, mas o
   ideal é pedir autorização.
-- O Salmo responsorial não está na página do Vatican News.
-- Próximos passos: layout definitivo (`TEMA` em `cards.py`) e narração gratuita com Piper TTS + ffmpeg → Reels.
+- Narração: Supertonic 3 (gratuito, código MIT, modelo OpenRAIL-M), lida frase a frase e conferida por um reconhecedor de fala; frase com gaguejo é refeita.

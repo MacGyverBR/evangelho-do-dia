@@ -1,0 +1,84 @@
+{
+ "data": "2026-12-22",
+ "aprovado": false,
+ "indicacao": "Terça-feira, 4ª Semana do Advento",
+ "credito": "Texto: Bíblia Figueiredo, ed. Toma e Lê (tomaele.com.br), CC BY 4.0, adaptado",
+ "leituras": {
+  "leitura1": {
+   "titulo": "Leitura do Primeiro Livro de Samuel",
+   "citacao": "1 Samuel 1,24-28",
+   "versiculos": [
+    [
+     "24",
+     "Depois de o ter desmamado, Ana levou Samuel consigo, com três novilhos, três medidas de farinha e um cântaro de vinho, e o conduziu à casa do Senhor, em Silo. O menino era ainda muito pequeno."
+    ],
+    [
+     "25",
+     "Sacrificaram um novilho e apresentaram o menino a Eli."
+    ],
+    [
+     "26",
+     "E Ana disse: Ouve, meu senhor, eu te rogo! Por tua vida, senhor, eu sou aquela mulher que esteve aqui, em tua presença, orando ao Senhor."
+    ],
+    [
+     "27",
+     "Eu lhe pedi que me desse este menino, e o Senhor me concedeu o pedido que lhe fiz."
+    ],
+    [
+     "28",
+     "Por isso também eu o entrego ao Senhor, por todos os dias que o Senhor lhe der de vida. E ali adoraram o Senhor."
+    ]
+   ]
+  },
+  "evangelho": {
+   "titulo": "Proclamação do Evangelho de Jesus Cristo segundo Lucas",
+   "citacao": "Lucas 1,46-56",
+   "versiculos": [
+    [
+     "46",
+     "Então Maria disse: A minha alma glorifica o Senhor,"
+    ],
+    [
+     "47",
+     "e o meu espírito exulta de alegria em Deus, meu Salvador,"
+    ],
+    [
+     "48",
+     "porque olhou para a humildade de sua serva. Eis que, de hoje em diante, todas as gerações me chamarão bem-aventurada."
+    ],
+    [
+     "49",
+     "Porque o Poderoso fez em mim grandes coisas, e santo é o seu nome."
+    ],
+    [
+     "50",
+     "A sua misericórdia se estende de geração em geração sobre aqueles que o temem."
+    ],
+    [
+     "51",
+     "Manifestou o poder do seu braço e dispersou os que tinham pensamentos soberbos no coração."
+    ],
+    [
+     "52",
+     "Depôs do trono os poderosos e elevou os humildes."
+    ],
+    [
+     "53",
+     "Encheu de bens os famintos e despediu os ricos de mãos vazias."
+    ],
+    [
+     "54",
+     "Tomou sob a sua proteção Israel, seu servo, lembrado da sua misericórdia,"
+    ],
+    [
+     "55",
+     "como tinha prometido a nossos pais, a Abraão e à sua descendência, para sempre."
+    ],
+    [
+     "56",
+     "Maria ficou com Isabel cerca de três meses e depois voltou para sua casa."
+    ]
+   ]
+  }
+ }
+}

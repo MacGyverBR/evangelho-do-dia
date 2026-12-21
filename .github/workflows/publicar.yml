@@ -1,21 +1,15 @@
 name: Publicar no Instagram
 
 on:
-  schedule:
-    # Horários em UTC (Brasília = UTC-3). O GitHub pode atrasar alguns minutos.
-    # Fora da hora cheia, quando o GitHub mais atrasa ou pula execuções.
-    - cron: "5 3 * * *"    # 00:05 - Primeira Leitura
-    - cron: "15 3 * * *"   # 00:15 - Salmo Responsorial
-    - cron: "25 3 * * *"   # 00:25 - Segunda Leitura (só domingos e solenidades)
-    - cron: "35 3 * * *"   # 00:35 - Evangelho
-    - cron: "7 8 * * *"    # 05:07 - repescagem: publica o que tiver faltado
-    - cron: "7 11 * * *"   # 08:07 - repescagem final
+  # Quem dá a partida é o cron-job.org (ver GATILHO.md): ele chama o workflow_dispatch com
+  # secao=agenda todo dia às 00:05 e às 05:07. O processo espera a hora de cada post (AGENDA em
+  # main.py) e o registro em estado/ impede publicar duas vezes.
   workflow_dispatch:
     inputs:
       secao:
         description: "Seção (verificar = só testa o token)"
         type: choice
-        options: [todas, leitura1, salmo, leitura2, evangelho, verificar, testar-reels]
+        options: [agenda, todas, leitura1, salmo, leitura2, evangelho, verificar, testar-reels]
         default: todas
       data:
         description: "Data AAAA-MM-DD (vazio = hoje)"
@@ -40,7 +34,7 @@ concurrency:
 jobs:
   publicar:
     runs-on: ubuntu-latest
-    timeout-minutes: 20
+    timeout-minutes: 120
     steps:
       - uses: actions/checkout@v4
 
@@ -51,30 +45,29 @@ jobs:
 
       - run: pip install -r requirements.txt
 
-      - name: Voz da narração (Piper, pt-BR Faber)
+      - name: Voz da narração (Supertonic 3)
         uses: actions/cache@v4
         with:
           path: vozes
-          key: piper-pt_BR-faber-medium
+          key: supertonic-3-conferente-v1
 
       - name: Baixar voz se faltar
         run: |
-          mkdir -p vozes
-          B=https://huggingface.co/rhasspy/piper-voices/resolve/main/pt/pt_BR/faber/medium
-          [ -f vozes/pt_BR-faber-medium.onnx ] || curl -fsSL -o vozes/pt_BR-faber-medium.onnx "$B/pt_BR-faber-medium.onnx"
-          [ -f vozes/pt_BR-faber-medium.onnx.json ] || curl -fsSL -o vozes/pt_BR-faber-medium.onnx.json "$B/pt_BR-faber-medium.onnx.json"
+          if [ ! -f vozes/supertonic/voice.bin ]; then
+            mkdir -p vozes/supertonic
+            curl -fsSL --retry 3 https://github.com/k2-fsa/sherpa-onnx/releases/download/tts-models/sherpa-onnx-supertonic-3-tts-int8-2026-05-11.tar.bz2 \
+              | tar xj -C vozes/supertonic --strip-components=1
+          fi
+          if [ ! -f vozes/conferente/tokens.txt ]; then   # confere a pronúncia de cada frase
+            mkdir -p vozes/conferente
+            curl -fsSL --retry 3 https://github.com/k2-fsa/sherpa-onnx/releases/download/asr-models/sherpa-onnx-omnilingual-asr-1600-languages-300M-ctc-int8-2025-11-12.tar.bz2 \
+              | tar xj -C vozes/conferente --strip-components=1
+          fi
 
       - name: Escolher seção
         id: plano
         run: |
-          case "${{ github.event.schedule }}" in
-            "5 3 * * *")  echo "secao=leitura1"  >> "$GITHUB_OUTPUT" ;;
-            "15 3 * * *") echo "secao=salmo"     >> "$GITHUB_OUTPUT" ;;
-            "25 3 * * *") echo "secao=leitura2"  >> "$GITHUB_OUTPUT" ;;
-            "35 3 * * *") echo "secao=evangelho" >> "$GITHUB_OUTPUT" ;;
-            "7 8 * * *"|"7 11 * * *") echo "secao=todas" >> "$GITHUB_OUTPUT" ;;
-            *)            echo "secao=${{ inputs.secao }}" >> "$GITHUB_OUTPUT" ;;
-          esac
+          echo "secao=${{ inputs.secao }}" >> "$GITHUB_OUTPUT"
 
       - name: Gerar e publicar
         env:
@@ -85,6 +78,10 @@ jobs:
         run: |
           if [ "${{ steps.plano.outputs.secao }}" = "verificar" ]; then python main.py verificar; exit $?; fi
           if [ "${{ steps.plano.outputs.secao }}" = "testar-reels" ]; then python main.py testar-reels; exit $?; fi
+          if [ "${{ steps.plano.outputs.secao }}" = "agenda" ]; then
+            if [ "${{ inputs.simular }}" = "true" ]; then python main.py agenda --simular; else python main.py agenda; fi
+            exit $?
+          fi
           ARGS="--secao ${{ steps.plano.outputs.secao }}"
           if [ -n "${{ inputs.data }}" ]; then ARGS="$ARGS --data ${{ inputs.data }}"; fi
           if [ "${{ inputs.simular }}" = "true" ]; then ARGS="$ARGS --simular"; fi

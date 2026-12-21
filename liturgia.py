@@ -54,6 +54,8 @@ class Leitura:
 
     @property
     def citacao(self) -> str:
+        if getattr(self, "citacao_pronta", ""):
+            return self.citacao_pronta
         return f"{self.livro_curto} {self.referencia}".strip()
 
     @property

@@ -1,0 +1,76 @@
+{
+ "data": "2026-12-21",
+ "aprovado": false,
+ "indicacao": "Segunda-feira, 4ª Semana do Advento",
+ "credito": "Texto: Bíblia Figueiredo, ed. Toma e Lê (tomaele.com.br), CC BY 4.0, adaptado",
+ "leituras": {
+  "leitura1": {
+   "titulo": "Leitura do Cântico dos Cânticos",
+   "citacao": "Cântico 2,8-14",
+   "versiculos": [
+    [
+     "8",
+     "É a voz do meu amado! Ei-lo que vem, saltando sobre os montes, atravessando as colinas."
+    ],
+    [
+     "9",
+     "O meu amado é semelhante a uma gazela e a um filhote de cervo. Ei-lo de pé atrás da nossa parede, olhando pelas janelas, espreitando por entre as grades."
+    ],
+    [
+     "10",
+     "Eis que o meu amado me diz: Levanta-te, apressa-te, minha amiga, minha pomba, minha formosa, e vem!"
+    ],
+    [
+     "11",
+     "Porque já passou o inverno, já se foram e cessaram de todo as chuvas."
+    ],
+    [
+     "12",
+     "Apareceram as flores na nossa terra, chegou o tempo da poda, e já se ouve em nossa terra a voz da rola."
+    ],
+    [
+     "13",
+     "A figueira começou a dar os seus primeiros figos, e as vinhas em flor espalham o seu perfume. Levanta-te, minha amiga, minha formosa, e vem!"
+    ],
+    [
+     "14",
+     "Minha pomba, escondida nas fendas da rocha, no abrigo do muro, mostra-me a tua face, faze soar a tua voz aos meus ouvidos, porque a tua voz é doce, e a tua face, graciosa."
+    ]
+   ]
+  },
+  "evangelho": {
+   "titulo": "Proclamação do Evangelho de Jesus Cristo segundo Lucas",
+   "citacao": "Lucas 1,39-45",
+   "versiculos": [
+    [
+     "39",
+     "Naqueles dias, levantando-se Maria, foi às pressas à região das montanhas, a uma cidade de Judá."
+    ],
+    [
+     "40",
+     "Entrou na casa de Zacarias e saudou Isabel."
+    ],
+    [
+     "41",
+     "E aconteceu que, logo que Isabel ouviu a saudação de Maria, o menino saltou no seu ventre, e Isabel ficou cheia do Espírito Santo."
+    ],
+    [
+     "42",
+     "E exclamou em alta voz: Bendita és tu entre as mulheres, e bendito é o fruto do teu ventre!"
+    ],
+    [
+     "43",
+     "E de onde me vem esta graça, que a mãe do meu Senhor venha visitar-me?"
+    ],
+    [
+     "44",
+     "Porque, assim que a voz da tua saudação chegou aos meus ouvidos, o menino saltou de alegria no meu ventre."
+    ],
+    [
+     "45",
+     "Bem-aventurada és tu, que creste, porque se hão de cumprir as coisas que da parte do Senhor te foram ditas."
+    ]
+   ]
+  }
+ }
+}

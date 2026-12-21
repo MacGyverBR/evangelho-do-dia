@@ -5,6 +5,7 @@ facilitar a troca do visual depois.
 """
 from __future__ import annotations
 
+import os
 import random
 from dataclasses import dataclass
 from datetime import date
@@ -38,6 +39,7 @@ TEMA = {
     "fundo_capa_imagem": None,      # idem para capa e encerramento
     "fundos_sorteio": ["luz", "raios", "linho", "cruz"],  # sorteia 1 por post (vazio = usa os dois acima)
     "fundos_sorteio_claro": ["luz-claro", "raios-claro", "linho-claro", "cruz-claro", "papel-claro"],
+    "credito": "",                  # a fonte vai no fim da legenda; a arte fica limpa
     "max_itens": 10,                # limite de itens por carrossel na API
 }
 
@@ -244,77 +246,30 @@ def titulo_secao(leitura: Leitura) -> str:
 # ------------------------------------------------------------- cards
 
 def gerar(leitura: Leitura, dia: date, indicacao: str, pasta: Path) -> list[Path]:
+    from estilos import Estilo, estilo_do_dia
     pasta.mkdir(parents=True, exist_ok=True)
-    paleta = TEMA["paleta"]
-    if paleta == "alternado":  # todas as seções do mesmo dia no mesmo tom; o dia seguinte no outro
-        paleta = "claro" if dia.toordinal() % 2 else "noite"
-    usar_paleta(tempo_liturgico(indicacao) if paleta == "liturgico" else paleta)
-    sorteio = TEMA["fundos_sorteio_claro"] if paleta == "claro" else TEMA["fundos_sorteio"]
-    if sorteio:
-        # sorteio fixo por data+seção: se o envio for repetido, o fundo é o mesmo
-        escolha = random.Random(f"{dia.isoformat()}/{leitura.rotulo}").choice(sorteio)
-        TEMA["fundo_imagem"] = TEMA["fundo_capa_imagem"] = escolha
-    W, H, m = TEMA["largura"], TEMA["altura"], TEMA["margem"]
-    grupos = agrupar(leitura.versiculos, TEMA["max_itens"] - 2)
-    total = len(grupos) + 2
-    secao = titulo_secao(leitura)
-    arquivos: list[Path] = []
-
-    def salvar(img, n):
-        caminho = pasta / f"{n:02d}.jpg"
-        img.convert("RGB").save(caminho, "JPEG", quality=90, optimize=True)
-        arquivos.append(caminho)
-
-    # capa
-    img = _tela(capa=True)
-    d = ImageDraw.Draw(img)
-    d.rectangle((40, 40, W - 40, H - 40), outline=TEMA["destaque"], width=2)
-    y = 330
-    d.text((W / 2, y), _espacado(secao), font=_fonte("fonte_semi", 40), fill=TEMA["destaque"], anchor="ms")
-    y += 150
-    y = _centralizado(d, y, leitura.citacao, _fonte("fonte_negrito", 96), TEMA["texto"])
-    y += 30
-    subtitulo = f"R. {leitura.refrao}" if leitura.salmo and leitura.refrao else leitura.titulo
-    y = _centralizado(d, y, subtitulo, _fonte("fonte_italico", 40), TEMA["suave"], W - 4 * m)
-    y = max(y + 90, 900)
-    d.line((W / 2 - 60, y - 50, W / 2 + 60, y - 50), fill=TEMA["destaque"], width=2)
-    y = _centralizado(d, y, data_extenso(dia), _fonte("fonte_semi", 40), TEMA["texto"])
-    _centralizado(d, y + 10, indicacao, _fonte("fonte", 32), TEMA["suave"], W - 4 * m)
-    d.text((W / 2, H - 100), "deslize  →", font=_fonte("fonte_italico", 32), fill=TEMA["destaque"], anchor="ms")
-    salvar(img, 1)
-
-    # versículos
-    for i, grupo in enumerate(grupos, start=2):
-        img = _tela(capa=False)
-        d = ImageDraw.Draw(img)
-        _cabecalho(d, secao, leitura.citacao)
-        if leitura.salmo and leitura.refrao:  # refrão em destaque no pé de cada estrofe
-            d.line((W / 2 - 60, H - 330, W / 2 + 60, H - 330), fill=TEMA["destaque"], width=2)
-            _centralizado(d, H - 270, f"R. {leitura.refrao}", _fonte("fonte_italico", 46),
-                          TEMA["destaque"], W - 2 * m)
-            _desenhar_bloco(d, grupo, (m, 200, W - m, H - 360))
-        else:
-            _desenhar_bloco(d, grupo, (m, 200, W - m, H - 140))
-        _rodape(d, i, total)
-        salvar(img, i)
-
-    # encerramento
-    img = _tela(capa=True)
-    d = ImageDraw.Draw(img)
-    d.rectangle((40, 40, W - 40, H - 40), outline=TEMA["destaque"], width=2)
-    if leitura.salmo:
-        d.text((W / 2, 500), "R.", font=_fonte("fonte_italico", 56), fill=TEMA["destaque"], anchor="ms")
-        _centralizado(d, 600, leitura.refrao, _fonte("fonte_negrito", 72), TEMA["texto"], W - 3 * m)
-        fonte = "Fonte: Liturgia Diária · CNBB"
+    # todas as seções do mesmo dia no mesmo tom; o dia seguinte no outro
+    est = Estilo(estilo_do_dia(dia, indicacao), "claro" if dia.toordinal() % 2 else "escuro")
+    if os.environ.get("PUBLICAR_CARROSSEL", "0") == "1":   # o carrossel tem limite de páginas; o Reels não
+        grupos = agrupar(leitura.versiculos, TEMA["max_itens"] - 2)
     else:
-        if leitura.rotulo == "Evangelho":
-            aclamacao, resposta = "Palavra da Salvação.", "Glória a vós, Senhor."
-        else:
-            aclamacao, resposta = "Palavra do Senhor.", "Graças a Deus."
-        _centralizado(d, 560, aclamacao, _fonte("fonte_negrito", 84), TEMA["texto"])
-        _centralizado(d, 680, resposta, _fonte("fonte_italico", 56), TEMA["destaque"])
-        fonte = "Fonte: Vatican News · vaticannews.va"
-    _centralizado(d, H - 220, fonte, _fonte("fonte", 30), TEMA["suave"])
-    _centralizado(d, H - 160, f"Siga {TEMA['perfil']}", _fonte("fonte_semi", 34), TEMA["texto"])
-    salvar(img, total)
+        grupos = est.paginas(leitura.versiculos, leitura.refrao if leitura.salmo else "")
+    leitura.paginas = grupos                               # a narração segue exatamente estas páginas
+    total, secao, perfil = len(grupos) + 2, titulo_secao(leitura), TEMA["perfil"]
+    refrao = leitura.refrao if leitura.salmo else ""
+    imagens = [est.capa(secao, leitura.citacao, f"R. {refrao}" if refrao else leitura.titulo,
+                        data_extenso(dia), indicacao)]
+    tam = est.tamanho(grupos, refrao)
+    for i, grupo in enumerate(grupos, start=2):
+        imagens.append(est.versiculos(grupo, secao, leitura.citacao, i, total, refrao, perfil, tam))
+    if leitura.salmo:
+        imagens.append(est.final(leitura.refrao, "", "Fonte: Liturgia Diária · CNBB", perfil))
+    elif leitura.rotulo == "Evangelho":
+        imagens.append(est.final("Palavra da Salvação.", "Glória a vós, Senhor.", TEMA["credito"], perfil))
+    else:
+        imagens.append(est.final("Palavra do Senhor.", "Graças a Deus.", TEMA["credito"], perfil))
+    arquivos = []
+    for n, img in enumerate(imagens, start=1):
+        arquivos.append(pasta / f"{n:02d}.jpg")
+        img.save(arquivos[-1], "JPEG", quality=92)
     return arquivos
