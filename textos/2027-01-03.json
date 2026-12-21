@@ -1,0 +1,114 @@
+{
+ "data": "2027-01-03",
+ "aprovado": true,
+ "indicacao": "Solenidade da Epifania do Senhor",
+ "credito": "Texto: Bíblia Figueiredo, ed. Toma e Lê (tomaele.com.br), CC BY 4.0, adaptado",
+ "leituras": {
+  "leitura1": {
+   "titulo": "Leitura do Livro do Profeta Isaías",
+   "citacao": "Isaías 60,1-6",
+   "versiculos": [
+    [
+     "1",
+     "Levanta-te, Jerusalém, enche-te de luz, porque chegou a tua luz, e a glória do Senhor nasceu sobre ti."
+    ],
+    [
+     "2",
+     "As trevas cobrirão a terra, e a escuridão cobrirá os povos. Mas sobre ti nascerá o Senhor, e a sua glória se verá em ti."
+    ],
+    [
+     "3",
+     "As nações andarão na tua luz, e os reis, no esplendor do teu nascer."
+    ],
+    [
+     "4",
+     "Levanta os teus olhos em redor e vê: todos estes se reuniram e vieram a ti. Teus filhos virão de longe, e tuas filhas serão trazidas ao colo."
+    ],
+    [
+     "5",
+     "Então verás tudo isso e ficarás radiante. O teu coração palpitará e se dilatará, quando se voltarem para ti as riquezas do mar e vierem a ti os bens das nações."
+    ],
+    [
+     "6",
+     "Uma multidão de camelos te cobrirá, os dromedários de Madiã e de Efa. Todos virão de Sabá, trazendo ouro e incenso e anunciando o louvor do Senhor."
+    ]
+   ]
+  },
+  "leitura2": {
+   "titulo": "Leitura da Carta de São Paulo aos Efésios",
+   "citacao": "Efésios 3,2-3a.5-6",
+   "versiculos": [
+    [
+     "2",
+     "Sem dúvida ouvistes falar do encargo da graça de Deus, que me foi confiada em vosso favor:"
+    ],
+    [
+     "3",
+     "foi por revelação que me foi dado a conhecer o mistério."
+    ],
+    [
+     "5",
+     "Em outras gerações, este mistério não foi conhecido dos filhos dos homens, assim como agora foi revelado, pelo Espírito, aos seus santos Apóstolos e Profetas:"
+    ],
+    [
+     "6",
+     "os gentios são herdeiros conosco, membros do mesmo corpo e participantes da mesma promessa em Jesus Cristo, por meio do Evangelho."
+    ]
+   ]
+  },
+  "evangelho": {
+   "titulo": "Proclamação do Evangelho de Jesus Cristo segundo Mateus",
+   "citacao": "Mateus 2,1-12",
+   "versiculos": [
+    [
+     "1",
+     "Tendo nascido Jesus em Belém de Judá, no tempo do rei Herodes, eis que uns Magos vieram do Oriente a Jerusalém,"
+    ],
+    [
+     "2",
+     "dizendo: Onde está o rei dos judeus que acaba de nascer? Porque nós vimos no Oriente a sua estrela e viemos adorá-lo."
+    ],
+    [
+     "3",
+     "Ouvindo isto, o rei Herodes se perturbou, e toda Jerusalém com ele."
+    ],
+    [
+     "4",
+     "Convocou todos os príncipes dos sacerdotes e os escribas do povo, e lhes perguntava onde havia de nascer o Cristo."
+    ],
+    [
+     "5",
+     "Eles lhe disseram: Em Belém de Judá, porque assim está escrito pelo profeta:"
+    ],
+    [
+     "6",
+     "E tu, Belém, terra de Judá, de modo nenhum és a menor entre as principais cidades de Judá, porque de ti sairá o chefe que há de guiar Israel, o meu povo."
+    ],
+    [
+     "7",
+     "Então Herodes chamou secretamente os Magos e procurou saber deles, com todo o cuidado, em que tempo lhes tinha aparecido a estrela."
+    ],
+    [
+     "8",
+     "Depois os enviou a Belém, dizendo: Ide e informai-vos bem acerca do menino. Quando o tiverdes achado, vinde dizer-me, para que eu também vá adorá-lo."
+    ],
+    [
+     "9",
+     "Tendo ouvido as palavras do rei, eles partiram. E logo a estrela que tinham visto no Oriente foi adiante deles, até que, chegando sobre o lugar onde estava o menino, parou."
+    ],
+    [
+     "10",
+     "Quando viram a estrela, sentiram uma imensa alegria."
+    ],
+    [
+     "11",
+     "Entrando na casa, acharam o menino com Maria, sua mãe, e, prostrando-se, o adoraram. Depois abriram os seus cofres e lhe fizeram as suas ofertas: ouro, incenso e mirra."
+    ],
+    [
+     "12",
+     "Avisados em sonhos que não tornassem a Herodes, voltaram por outro caminho para a sua terra."
+    ]
+   ]
+  }
+ }
+}

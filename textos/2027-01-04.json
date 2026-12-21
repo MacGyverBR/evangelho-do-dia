@@ -1,0 +1,92 @@
+{
+ "data": "2027-01-04",
+ "aprovado": true,
+ "indicacao": "Segunda-feira depois da Epifania",
+ "credito": "Texto: Bíblia Figueiredo, ed. Toma e Lê (tomaele.com.br), CC BY 4.0, adaptado",
+ "leituras": {
+  "leitura1": {
+   "titulo": "Leitura da Primeira Carta de São João",
+   "citacao": "1 João 3,22 – 4,6",
+   "versiculos": [
+    [
+     "22",
+     "Caríssimos, tudo quanto pedirmos a Deus, dele o receberemos, porque guardamos os seus mandamentos e fazemos o que é do seu agrado."
+    ],
+    [
+     "23",
+     "Este é o seu mandamento: que creiamos no nome de seu Filho, Jesus Cristo, e que nos amemos uns aos outros, como ele nos mandou."
+    ],
+    [
+     "24",
+     "Quem guarda os seus mandamentos permanece em Deus, e Deus nele. E nisto sabemos que ele permanece em nós: pelo Espírito que nos deu."
+    ],
+    [
+     "1",
+     "Caríssimos, não creiais em todo espírito, mas provai se os espíritos são de Deus, porque são muitos os falsos profetas que se levantaram no mundo."
+    ],
+    [
+     "2",
+     "Nisto se conhece o espírito que é de Deus: todo espírito que confessa que Jesus Cristo veio em carne é de Deus;"
+    ],
+    [
+     "3",
+     "e todo espírito que não confessa Jesus não é de Deus. Este é o espírito do Anticristo, do qual ouvistes dizer que vem, e que agora já está no mundo."
+    ],
+    [
+     "4",
+     "Vós, filhinhos, sois de Deus, e os vencestes, porque aquele que está em vós é maior do que aquele que está no mundo."
+    ],
+    [
+     "5",
+     "Eles são do mundo. Por isso falam a linguagem do mundo, e o mundo os ouve."
+    ],
+    [
+     "6",
+     "Nós somos de Deus. Quem conhece a Deus nos ouve; quem não é de Deus não nos ouve. Nisto conhecemos o espírito da verdade e o espírito do erro."
+    ]
+   ]
+  },
+  "evangelho": {
+   "titulo": "Proclamação do Evangelho de Jesus Cristo segundo Mateus",
+   "citacao": "Mateus 4,12-17.23-25",
+   "versiculos": [
+    [
+     "12",
+     "Quando Jesus ouviu que João tinha sido preso, retirou-se para a Galileia."
+    ],
+    [
+     "13",
+     "Deixando a cidade de Nazaré, foi habitar em Cafarnaum, cidade à beira do mar, nos confins de Zabulon e Neftali,"
+    ],
+    [
+     "14",
+     "para se cumprir o que tinha dito o profeta Isaías:"
+    ],
+    [
+     "15",
+     "Terra de Zabulon e terra de Neftali, caminho do mar, além do Jordão, Galileia dos gentios!"
+    ],
+    [
+     "16",
+     "O povo que jazia nas trevas viu uma grande luz; e, para os que jaziam na região da sombra da morte, uma luz se levantou."
+    ],
+    [
+     "17",
+     "Desde então Jesus começou a pregar e a dizer: Fazei penitência, porque está próximo o Reino dos Céus."
+    ],
+    [
+     "23",
+     "Jesus percorria toda a Galileia, ensinando nas suas sinagogas, pregando o Evangelho do Reino e curando toda espécie de doenças e enfermidades no povo."
+    ],
+    [
+     "24",
+     "A sua fama correu por toda a Síria, e lhe trouxeram todos os que se achavam enfermos, atormentados por vários males e dores: possessos, epilépticos e paralíticos. E ele os curou."
+    ],
+    [
+     "25",
+     "Uma grande multidão o foi seguindo, vinda da Galileia, da Decápole, de Jerusalém, da Judeia e do outro lado do Jordão."
+    ]
+   ]
+  }
+ }
+}
