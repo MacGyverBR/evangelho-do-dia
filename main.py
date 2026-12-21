@@ -339,7 +339,30 @@ def cmd_refazer(args) -> int:
     return 1 if (r or falhas) else 0
 
 
+def _diagnostico() -> None:
+    """Diz o que a Meta responde a este token (só nomes e permissões; nunca o token)."""
+    ig = Instagram(os.environ.get("IG_TOKEN", ""), "0", os.environ.get("IG_API_VERSAO", "v23.0"))
+    print(f"Tipo de token: {'Instagram' if ig.login_instagram else 'Facebook'}")
+    for nome, caminho, campos in (("Dono", "me", "name"), ("Permissões", "me/permissions", "permission,status"),
+                                  ("Páginas", "me/accounts", "name,tasks,instagram_business_account"),
+                                  ("Páginas atribuídas", "me/assigned_pages", "name,instagram_business_account")):
+        try:
+            r = ig._req("GET", caminho, fields=campos)
+            print(f"{nome}: {json.dumps(r.get('data', r.get('name')), ensure_ascii=False)}")
+        except Exception as e:
+            print(f"{nome}: {e}")
+
+
 def cmd_verificar(args) -> int:
+    try:
+        return _verificar()
+    except Exception as e:
+        print(f"ERRO: {e}")
+        _diagnostico()
+        return 1
+
+
+def _verificar() -> int:
     ig = Instagram(os.environ.get("IG_TOKEN", ""), os.environ.get("IG_USER_ID") or None,
                    os.environ.get("IG_API_VERSAO", "v23.0"))
     print(f"Token OK: conta @{ig.conta().get('username')} (id {ig.user_id}) via {ig.host}")

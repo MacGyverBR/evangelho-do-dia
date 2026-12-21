@@ -34,13 +34,16 @@ class Instagram:
             return self._req("GET", "me", fields="user_id")["user_id"]
         # token do Facebook: procura a conta do Instagram ligada às páginas/ativos
         try:
-            paginas = self._req("GET", "me/accounts", fields="instagram_business_account").get("data", [])
-            for p in paginas:
-                if p.get("instagram_business_account"):
-                    return p["instagram_business_account"]["id"]
-        except ErroInstagram:
-            pass
-        raise ErroInstagram("Não consegui descobrir a conta do Instagram; defina o segredo IG_USER_ID")
+            paginas = self._req("GET", "me/accounts",
+                                fields="name,instagram_business_account,connected_instagram_account").get("data", [])
+        except ErroInstagram as e:
+            raise ErroInstagram(f"a Meta recusou o token: {e}") from None
+        for p in paginas:
+            ig = p.get("instagram_business_account") or p.get("connected_instagram_account")
+            if ig:
+                return ig["id"]
+        raise ErroInstagram(f"o token é aceito, mas nenhuma Página dele tem Instagram ligado "
+                            f"(Páginas que ele enxerga: {[p.get('name') for p in paginas]})")
 
     def _req(self, metodo: str, caminho: str, **params) -> dict:
         params["access_token"] = self.token
