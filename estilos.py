@@ -14,7 +14,9 @@ from PIL import Image, ImageDraw, ImageFont
 
 RAIZ = Path(__file__).parent
 W, H = 1080, 1350
-LETRA_MIN, LETRA_MAX, MAX_LINHAS = 66, 84, 7   # tamanho do texto, pensado para leitura confortável no celular
+LETRA_MIN, LETRA_MAX, MAX_LINHAS = 66, 80, 7   # tamanho do texto, pensado para leitura confortável no celular
+ENTRELINHA = 92      # fixa: a letra inicial e o ritmo das linhas são iguais em todas as páginas
+CAIXA_LETRA = 172    # tamanho da letra decorada (2 linhas de texto)
 TRACO = .05   # folga máxima entre letras ao justificar (fração do tamanho da letra)
 SERIFA, ITALICO, NEGRITO = "eb-garamond-400-normal", "eb-garamond-400-italic", "eb-garamond-700-normal"
 ESTILOS = {
@@ -201,7 +203,7 @@ class Estilo:
             i, de = prox
         return linhas, f, num, folga
 
-    def _diagramar(self, grupo, tam, base, coluna=1.0, cap=3, respiro=0):
+    def _diagramar(self, grupo, tam, base, coluna=1.0, respiro=0):
         """Monta uma página nesse tamanho de letra."""
         x0, topo, x1, _ = self.e["caixa"]
         larg = (x1 - x0) * coluna
@@ -210,15 +212,15 @@ class Estilo:
         limpo = texto.lstrip("\"“‘'«([ ")
         abre = texto[: len(texto) - len(limpo)].strip().replace('"', "“")
         usa = bool(self.e["letra"]) and limpo[:1].isalpha() and grupo_cru[0].numero != ""   # "" = continuação do versículo
-        passo = tam * 1.24
-        lado = int(passo * (cap - .4)) if usa else 0
+        passo, cap = ENTRELINHA, 2
+        lado = CAIXA_LETRA if usa else 0
         colado = usa and limpo[1:2].isalpha()      # "Naquele": o resto da palavra encosta na letra
         linhas, f, num, folga = self._linhas([("", limpo[1:])] + grupo[1:] if usa else grupo, tam, larg,
                                              lado + (14 if colado else 26) + respiro if usa else 0, cap if usa else 0)
-        acima = tam * .62 if usa and (numero or abre) else 0
+        acima = 46 if usa and (numero or abre) else 0
         alt = acima + max(len(linhas) * passo, lado)
         return dict(tam=tam, passo=passo, lado=lado, linhas=linhas, f=f, num=num, folga=folga, acima=acima, alt=alt,
-                    cabe=alt <= base - topo, x=(x1 - x0 - larg) / 2, coluna=coluna, cap=cap, usa=usa, rotulo=f"{numero} {abre}".strip(), letra=limpo[:1].upper())
+                    cabe=alt <= base - topo, x=(x1 - x0 - larg) / 2, coluna=coluna, usa=usa, rotulo=f"{numero} {abre}".strip(), letra=limpo[:1].upper())
 
     def _base(self, refrao):
         return self.e["caixa"][3] - (170 if refrao else 0)
@@ -241,7 +243,7 @@ class Estilo:
     def tamanho(self, grupos, refrao="") -> int:
         """Tamanho de referência da leitura; cada página se ajusta em torno dele."""
         base = self._base(refrao)
-        for tam in range(78, LETRA_MIN, -1):
+        for tam in range(74, LETRA_MIN, -1):
             if all(self._diagramar(g, tam, base)["cabe"] for g in grupos):
                 return tam
         return LETRA_MIN
@@ -252,18 +254,17 @@ class Estilo:
             tam -= 1
             p = self._diagramar(grupo, tam, base)
         # Sem hífen, cada página procura a combinação em que as linhas fecham melhor: tamanho da letra,
-        # largura da coluna (até 12% mais estreita) e letra inicial de 2 ou 3 linhas.
+        # e largura da coluna (até 14% mais estreita). A letra inicial nunca muda de tamanho.
         def nota(q):
             soltas = sum(1 for li in q["linhas"][:-1] if len(li) == 1)
-            return (max(0, q["folga"] - 1.3) * 2 + soltas * 2 + abs(q["tam"] - tam) * .015
-                    + (1 - q["coluna"]) * 2 + (.1 if q["cap"] == 2 else 0))
-        for passo_busca in (3, 1):          # busca rápida; só refina se não achou uma boa
-            opcoes = [q for t in range(LETRA_MIN - 6, LETRA_MAX + 1, passo_busca)
-                      for col in (1, .975, .95, .925, .9, .875) for cap in ((3, 2) if p["usa"] else (3,))
-                      for resp in ((0, 12) if p["usa"] else (0,))
-                      if (q := self._diagramar(grupo, t, base, col, cap, resp))["cabe"]]
+            return (max(0, q["folga"] - 1.3) * 2 + soltas * 2 + abs(q["tam"] - tam) * .03
+                    + (1 - q["coluna"]) * 2)
+        for colunas in ((1, .98, .96), (.94, .92, .9, .88, .86)):   # a segunda rodada só se a primeira não fechar bem
+            opcoes = [q for t in range(LETRA_MIN - 3, LETRA_MAX + 1) for col in colunas
+                      for resp in ((0, 6, 12) if p["usa"] else (0,))
+                      if (q := self._diagramar(grupo, t, base, col, resp))["cabe"]]
             p = min(opcoes + ([p] if p["cabe"] else []), key=nota, default=p)
-            if nota(p) < .3:
+            if nota(p) < .4:
                 break
         return p
 
@@ -283,9 +284,9 @@ class Estilo:
         y = topo + max(0, (base - topo - p["alt"]) / 2) * (.8 if p["usa"] else 1) + p["acima"]
         if p["usa"]:
             if p["rotulo"]:
-                d.text((x0 + p["x"], y - 14), p["rotulo"], font=_f(NEGRITO, max(30, tam * .5)), fill=self.destaque, anchor="ls")
+                d.text((x0 + p["x"], y - 14), p["rotulo"], font=_f(NEGRITO, 38), fill=self.destaque, anchor="ls")
             self._letra(img, x0 + p["x"], y, p["lado"], p["letra"])
-        y += tam * .86
+        y += tam * .8 + (ENTRELINHA - tam) * .35
         x0 += p["x"]
         for li in p["linhas"]:
             for x, marca, w, traco in li:
