@@ -1,0 +1,80 @@
+{
+ "data": "2027-01-05",
+ "aprovado": true,
+ "indicacao": "Terça-feira depois da Epifania",
+ "credito": "Texto: Bíblia Figueiredo, ed. Toma e Lê (tomaele.com.br), CC BY 4.0, adaptado",
+ "leituras": {
+  "leitura1": {
+   "titulo": "Leitura da Primeira Carta de São João",
+   "citacao": "1 João 4,7-10",
+   "versiculos": [
+    [
+     "7",
+     "Caríssimos, amemo-nos uns aos outros, porque o amor vem de Deus. Todo aquele que ama nasceu de Deus e conhece a Deus."
+    ],
+    [
+     "8",
+     "Quem não ama não conhece a Deus, porque Deus é amor."
+    ],
+    [
+     "9",
+     "Nisto se manifestou o amor de Deus para conosco: Deus enviou ao mundo o seu Filho unigênito, para que tenhamos a vida por meio dele."
+    ],
+    [
+     "10",
+     "Nisto consiste o amor: não fomos nós que amamos a Deus, mas foi ele quem nos amou e enviou o seu Filho como vítima de expiação pelos nossos pecados."
+    ]
+   ]
+  },
+  "evangelho": {
+   "titulo": "Proclamação do Evangelho de Jesus Cristo segundo Marcos",
+   "citacao": "Marcos 6,34-44",
+   "versiculos": [
+    [
+     "34",
+     "Ao desembarcar, Jesus viu uma grande multidão e teve compaixão dela, porque eram como ovelhas sem pastor. Então começou a ensinar-lhes muitas coisas."
+    ],
+    [
+     "35",
+     "Como já era muito tarde, os discípulos aproximaram-se dele e disseram: Este lugar é deserto, e a hora já vai adiantada."
+    ],
+    [
+     "36",
+     "Despede o povo, para que vá aos sítios e povoados vizinhos comprar alguma coisa para comer."
+    ],
+    [
+     "37",
+     "Mas Jesus respondeu: Dai-lhes vós mesmos de comer. Eles lhe perguntaram: Vamos então comprar duzentos denários de pão para lhes dar de comer?"
+    ],
+    [
+     "38",
+     "Jesus lhes disse: Quantos pães tendes? Ide ver. Depois de verificarem, responderam: Cinco pães e dois peixes."
+    ],
+    [
+     "39",
+     "Então mandou que fizessem todos sentar-se em grupos sobre a relva verde."
+    ],
+    [
+     "40",
+     "Todos se sentaram em grupos de cem e de cinquenta."
+    ],
+    [
+     "41",
+     "Jesus tomou os cinco pães e os dois peixes, ergueu os olhos ao céu, pronunciou a bênção, partiu os pães e os foi dando aos discípulos, para que os distribuíssem. Repartiu também os dois peixes entre todos."
+    ],
+    [
+     "42",
+     "Todos comeram e ficaram saciados."
+    ],
+    [
+     "43",
+     "Recolheram ainda doze cestos cheios de pedaços de pão e de peixe."
+    ],
+    [
+     "44",
+     "Os que comeram dos pães eram cinco mil homens."
+    ]
+   ]
+  }
+ }
+}

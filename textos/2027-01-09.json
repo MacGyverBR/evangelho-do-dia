@@ -1,0 +1,88 @@
+{
+ "data": "2027-01-09",
+ "aprovado": true,
+ "indicacao": "Sábado depois da Epifania",
+ "credito": "Texto: Bíblia Figueiredo, ed. Toma e Lê (tomaele.com.br), CC BY 4.0, adaptado",
+ "leituras": {
+  "leitura1": {
+   "titulo": "Leitura da Primeira Carta de São João",
+   "citacao": "1 João 5,14-21",
+   "versiculos": [
+    [
+     "14",
+     "Caríssimos, esta é a confiança que temos em Deus: se lhe pedimos alguma coisa conforme a sua vontade, ele nos ouve."
+    ],
+    [
+     "15",
+     "Se sabemos que ele nos ouve em tudo o que lhe pedimos, sabemos também que já possuímos o que lhe pedimos."
+    ],
+    [
+     "16",
+     "Se alguém vê o seu irmão cometer um pecado que não leva à morte, reze por ele, e Deus dará a vida aos que cometem pecado que não leva à morte. Existe um pecado que leva à morte; não é a respeito deste que digo que se deve rezar."
+    ],
+    [
+     "17",
+     "Toda injustiça é pecado, mas há pecado que não leva à morte."
+    ],
+    [
+     "18",
+     "Sabemos que todo aquele que nasceu de Deus não peca; aquele que foi gerado por Deus o guarda, e o Maligno não o toca."
+    ],
+    [
+     "19",
+     "Sabemos que somos de Deus e que o mundo inteiro está sob o poder do Maligno."
+    ],
+    [
+     "20",
+     "Sabemos também que o Filho de Deus veio e nos deu inteligência para conhecermos aquele que é o Verdadeiro. E nós estamos no Verdadeiro, no seu Filho Jesus Cristo. Este é o Deus verdadeiro e a vida eterna."
+    ],
+    [
+     "21",
+     "Filhinhos, guardai-vos dos ídolos."
+    ]
+   ]
+  },
+  "evangelho": {
+   "titulo": "Proclamação do Evangelho de Jesus Cristo segundo João",
+   "citacao": "João 3,22-30",
+   "versiculos": [
+    [
+     "22",
+     "Depois disso, Jesus foi com os seus discípulos para a região da Judeia. Ali permanecia com eles e batizava."
+    ],
+    [
+     "23",
+     "João também batizava em Enon, perto de Salim, porque ali havia muita água. O povo vinha e era batizado."
+    ],
+    [
+     "24",
+     "Pois João ainda não tinha sido posto na prisão."
+    ],
+    [
+     "25",
+     "Surgiu então uma discussão entre alguns discípulos de João e um judeu a respeito da purificação."
+    ],
+    [
+     "26",
+     "Foram ter com João e lhe disseram: Mestre, aquele que estava contigo do outro lado do Jordão, de quem deste testemunho, agora está batizando, e todos vão a ele."
+    ],
+    [
+     "27",
+     "João respondeu: Ninguém pode receber coisa alguma, se não lhe for dada do céu."
+    ],
+    [
+     "28",
+     "Vós mesmos sois testemunhas de que eu disse: Eu não sou o Cristo, mas fui enviado adiante dele."
+    ],
+    [
+     "29",
+     "Quem tem a esposa é o esposo; mas o amigo do esposo, que está presente e o escuta, enche-se de alegria ao ouvir a voz do esposo. Assim, esta minha alegria está completa."
+    ],
+    [
+     "30",
+     "É necessário que ele cresça e que eu diminua."
+    ]
+   ]
+  }
+ }
+}

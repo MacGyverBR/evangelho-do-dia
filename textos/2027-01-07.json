@@ -1,0 +1,84 @@
+{
+ "data": "2027-01-07",
+ "aprovado": true,
+ "indicacao": "Quinta-feira depois da Epifania",
+ "credito": "Texto: Bíblia Figueiredo, ed. Toma e Lê (tomaele.com.br), CC BY 4.0, adaptado",
+ "leituras": {
+  "leitura1": {
+   "titulo": "Leitura da Primeira Carta de São João",
+   "citacao": "1 João 4,19 – 5,4",
+   "versiculos": [
+    [
+     "19",
+     "Caríssimos, amemos a Deus, porque ele nos amou primeiro."
+    ],
+    [
+     "20",
+     "Se alguém disser: Eu amo a Deus, mas odiar o seu irmão, é mentiroso. Pois quem não ama o seu irmão, a quem vê, não pode amar a Deus, a quem não vê."
+    ],
+    [
+     "21",
+     "Este é o mandamento que dele recebemos: quem ama a Deus ame também o seu irmão."
+    ],
+    [
+     "1",
+     "Todo aquele que crê que Jesus é o Cristo nasceu de Deus; e quem ama aquele que gerou ama também aquele que dele nasceu."
+    ],
+    [
+     "2",
+     "Nisto conhecemos que amamos os filhos de Deus: quando amamos a Deus e cumprimos os seus mandamentos."
+    ],
+    [
+     "3",
+     "Pois amar a Deus é guardar os seus mandamentos. E os seus mandamentos não são pesados,"
+    ],
+    [
+     "4",
+     "porque todo o que nasceu de Deus vence o mundo. E esta é a vitória que venceu o mundo: a nossa fé."
+    ]
+   ]
+  },
+  "evangelho": {
+   "titulo": "Proclamação do Evangelho de Jesus Cristo segundo Lucas",
+   "citacao": "Lucas 4,14-22a",
+   "versiculos": [
+    [
+     "14",
+     "Jesus voltou para a Galileia, com a força do Espírito, e a sua fama espalhou-se por toda a região."
+    ],
+    [
+     "15",
+     "Ele ensinava nas sinagogas, e todos o elogiavam."
+    ],
+    [
+     "16",
+     "Foi a Nazaré, onde se tinha criado. Conforme o seu costume, entrou na sinagoga em dia de sábado e levantou-se para fazer a leitura."
+    ],
+    [
+     "17",
+     "Entregaram-lhe o livro do profeta Isaías. Abrindo o livro, encontrou a passagem onde estava escrito:"
+    ],
+    [
+     "18",
+     "O Espírito do Senhor está sobre mim, porque ele me ungiu para levar a Boa-Nova aos pobres. Enviou-me para proclamar a libertação aos cativos e aos cegos a recuperação da vista, para pôr em liberdade os oprimidos"
+    ],
+    [
+     "19",
+     "e para anunciar um ano de graça do Senhor."
+    ],
+    [
+     "20",
+     "Depois fechou o livro, entregou-o ao ajudante e sentou-se. Todos na sinagoga tinham os olhos fixos nele."
+    ],
+    [
+     "21",
+     "Então começou a dizer-lhes: Hoje se cumpriu esta passagem da Escritura que acabastes de ouvir."
+    ],
+    [
+     "22",
+     "Todos davam testemunho a seu respeito e se admiravam das palavras cheias de graça que saíam da sua boca."
+    ]
+   ]
+  }
+ }
+}

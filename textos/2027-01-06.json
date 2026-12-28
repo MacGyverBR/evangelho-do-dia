@@ -1,0 +1,84 @@
+{
+ "data": "2027-01-06",
+ "aprovado": true,
+ "indicacao": "Quarta-feira depois da Epifania",
+ "credito": "Texto: Bíblia Figueiredo, ed. Toma e Lê (tomaele.com.br), CC BY 4.0, adaptado",
+ "leituras": {
+  "leitura1": {
+   "titulo": "Leitura da Primeira Carta de São João",
+   "citacao": "1 João 4,11-18",
+   "versiculos": [
+    [
+     "11",
+     "Caríssimos, se Deus nos amou assim, também nós devemos amar-nos uns aos outros."
+    ],
+    [
+     "12",
+     "Ninguém jamais viu a Deus. Se nos amamos uns aos outros, Deus permanece em nós, e o seu amor chega em nós à perfeição."
+    ],
+    [
+     "13",
+     "Nisto sabemos que permanecemos nele, e ele em nós: ele nos deu do seu Espírito."
+    ],
+    [
+     "14",
+     "Nós vimos e damos testemunho de que o Pai enviou o seu Filho como Salvador do mundo."
+    ],
+    [
+     "15",
+     "Todo aquele que confessa que Jesus é o Filho de Deus, Deus permanece nele, e ele em Deus."
+    ],
+    [
+     "16",
+     "Nós conhecemos o amor que Deus tem para conosco e nele cremos. Deus é amor: quem permanece no amor permanece em Deus, e Deus permanece nele."
+    ],
+    [
+     "17",
+     "Nisto o amor chegou à perfeição em nós: em termos plena confiança no dia do juízo, porque, assim como ele é, assim também somos nós neste mundo."
+    ],
+    [
+     "18",
+     "No amor não há temor. Pelo contrário, o amor perfeito lança fora o temor, porque o temor supõe castigo, e quem teme não chegou à perfeição do amor."
+    ]
+   ]
+  },
+  "evangelho": {
+   "titulo": "Proclamação do Evangelho de Jesus Cristo segundo Marcos",
+   "citacao": "Marcos 6,45-52",
+   "versiculos": [
+    [
+     "45",
+     "Depois que os cinco mil homens ficaram saciados, Jesus obrigou os discípulos a entrar na barca e a ir adiante dele para a outra margem, em direção a Betsaida, enquanto ele despedia o povo."
+    ],
+    [
+     "46",
+     "Depois de os despedir, retirou-se ao monte para orar."
+    ],
+    [
+     "47",
+     "Ao cair da tarde, a barca estava no meio do mar, e Jesus sozinho em terra."
+    ],
+    [
+     "48",
+     "Vendo que eles se cansavam de remar, porque o vento lhes era contrário, já de madrugada, pela quarta vigília da noite, foi ao encontro deles, caminhando sobre o mar, e queria passar adiante deles."
+    ],
+    [
+     "49",
+     "Quando o viram caminhar sobre o mar, pensaram que fosse um fantasma e começaram a gritar."
+    ],
+    [
+     "50",
+     "Pois todos o viram e ficaram assustados. Mas ele logo lhes falou: Coragem! Sou eu. Não tenhais medo!"
+    ],
+    [
+     "51",
+     "Então subiu para junto deles na barca, e o vento cessou. Eles ficaram ainda mais espantados,"
+    ],
+    [
+     "52",
+     "pois não tinham entendido nada a respeito dos pães: o seu coração estava endurecido."
+    ]
+   ]
+  }
+ }
+}

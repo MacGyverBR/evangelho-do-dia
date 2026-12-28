@@ -1,0 +1,72 @@
+{
+ "data": "2027-01-11",
+ "aprovado": true,
+ "indicacao": "Segunda-feira, 1ª Semana do Tempo Comum",
+ "credito": "Texto: Bíblia Figueiredo, ed. Toma e Lê (tomaele.com.br), CC BY 4.0, adaptado",
+ "leituras": {
+  "leitura1": {
+   "titulo": "Leitura da Carta aos Hebreus",
+   "citacao": "Hebreus 1,1-6",
+   "versiculos": [
+    [
+     "1",
+     "Muitas vezes e de muitos modos, Deus falou outrora aos nossos pais por meio dos profetas."
+    ],
+    [
+     "2",
+     "Nestes dias, que são os últimos, falou-nos por meio do Filho, a quem constituiu herdeiro de todas as coisas e por quem também criou o universo."
+    ],
+    [
+     "3",
+     "Ele é o resplendor da glória de Deus e a imagem fiel do seu ser, e sustenta o universo com a sua palavra poderosa. Depois de realizar a purificação dos pecados, sentou-se à direita da Majestade, nas alturas."
+    ],
+    [
+     "4",
+     "Tornou-se tão superior aos anjos quanto o nome que recebeu em herança é mais excelente que o deles."
+    ],
+    [
+     "5",
+     "Pois a qual dos anjos Deus disse alguma vez: Tu és o meu Filho, eu hoje te gerei? Ou ainda: Eu serei para ele um Pai, e ele será para mim um Filho?"
+    ],
+    [
+     "6",
+     "Novamente, ao introduzir o Primogênito no mundo, ele diz: Que todos os anjos de Deus o adorem."
+    ]
+   ]
+  },
+  "evangelho": {
+   "titulo": "Proclamação do Evangelho de Jesus Cristo segundo Marcos",
+   "citacao": "Marcos 1,14-20",
+   "versiculos": [
+    [
+     "14",
+     "Depois que João foi preso, Jesus foi para a Galileia, pregando o Evangelho de Deus"
+    ],
+    [
+     "15",
+     "e dizendo: O tempo se cumpriu, e o Reino de Deus está próximo. Convertei-vos e crede no Evangelho."
+    ],
+    [
+     "16",
+     "Passando à beira do mar da Galileia, Jesus viu Simão e André, irmão de Simão, que lançavam as redes ao mar, pois eram pescadores."
+    ],
+    [
+     "17",
+     "Jesus lhes disse: Vinde após mim, e eu farei de vós pescadores de homens."
+    ],
+    [
+     "18",
+     "Eles, no mesmo instante, deixaram as redes e o seguiram."
+    ],
+    [
+     "19",
+     "Indo um pouco mais adiante, viu Tiago, filho de Zebedeu, e seu irmão João, que também estavam na barca consertando as redes."
+    ],
+    [
+     "20",
+     "Logo os chamou. Eles deixaram na barca o seu pai Zebedeu com os empregados e partiram seguindo Jesus."
+    ]
+   ]
+  }
+ }
+}

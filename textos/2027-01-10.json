@@ -1,0 +1,90 @@
+{
+ "data": "2027-01-10",
+ "aprovado": true,
+ "indicacao": "Festa do Batismo do Senhor",
+ "credito": "Texto: Bíblia Figueiredo, ed. Toma e Lê (tomaele.com.br), CC BY 4.0, adaptado",
+ "leituras": {
+  "leitura1": {
+   "titulo": "Leitura do Livro do Profeta Isaías",
+   "citacao": "Isaías 42,1-4.6-7",
+   "versiculos": [
+    [
+     "1",
+     "Assim diz o Senhor: Eis o meu servo, a quem eu amparo; o meu escolhido, em quem a minha alma se compraz. Pus sobre ele o meu espírito; ele levará o direito às nações."
+    ],
+    [
+     "2",
+     "Não gritará, não levantará a voz, nem fará ouvir a sua voz pelas ruas."
+    ],
+    [
+     "3",
+     "Não quebrará a cana rachada, nem apagará a mecha que ainda fumega. Fará justiça com fidelidade."
+    ],
+    [
+     "4",
+     "Não desanimará nem se deixará abater, até estabelecer o direito na terra; e as ilhas aguardam o seu ensinamento."
+    ],
+    [
+     "6",
+     "Eu, o Senhor, te chamei para a justiça e te tomei pela mão. Eu te formei e te fiz aliança do povo e luz das nações,"
+    ],
+    [
+     "7",
+     "para abrires os olhos dos cegos, tirares da prisão os cativos e do cárcere os que vivem nas trevas."
+    ]
+   ]
+  },
+  "leitura2": {
+   "titulo": "Leitura dos Atos dos Apóstolos",
+   "citacao": "Atos 10,34-38",
+   "versiculos": [
+    [
+     "34",
+     "Naqueles dias, Pedro tomou a palavra e disse: De fato, estou compreendendo que Deus não faz diferença entre as pessoas."
+    ],
+    [
+     "35",
+     "Pelo contrário, em qualquer nação, quem o teme e pratica a justiça é aceito por ele."
+    ],
+    [
+     "36",
+     "Deus enviou a sua palavra aos filhos de Israel, anunciando a Boa-Nova da paz por meio de Jesus Cristo, que é o Senhor de todos."
+    ],
+    [
+     "37",
+     "Vós sabeis o que aconteceu em toda a Judeia, a começar pela Galileia, depois do batismo pregado por João:"
+    ],
+    [
+     "38",
+     "como Deus ungiu Jesus de Nazaré com o Espírito Santo e com poder. Ele andou por toda parte fazendo o bem e curando todos os que estavam dominados pelo demônio, porque Deus estava com ele."
+    ]
+   ]
+  },
+  "evangelho": {
+   "titulo": "Proclamação do Evangelho de Jesus Cristo segundo Marcos",
+   "citacao": "Marcos 1,7-11",
+   "versiculos": [
+    [
+     "7",
+     "Naquele tempo, João pregava, dizendo: Depois de mim vem aquele que é mais forte do que eu. Não sou digno de me abaixar para desatar a correia de suas sandálias."
+    ],
+    [
+     "8",
+     "Eu vos batizei em água; ele, porém, vos batizará no Espírito Santo."
+    ],
+    [
+     "9",
+     "Naqueles dias, Jesus veio de Nazaré da Galileia e foi batizado por João no Jordão."
+    ],
+    [
+     "10",
+     "Logo que saiu da água, viu os céus se abrirem e o Espírito descer sobre ele como uma pomba."
+    ],
+    [
+     "11",
+     "Uma voz veio do céu: Tu és o meu Filho muito amado; em ti está todo o meu agrado."
+    ]
+   ]
+  }
+ }
+}
