@@ -558,5 +558,35 @@
     "em": "2026-12-31T00:07:49-03:00",
     "link": "https://www.instagram.com/reel/DhmOURwqySr/",
     "media_id": "18425258440094432"
+  },
+  "2027-01-01/evangelho/fb-reels": {
+    "em": "2027-01-01T00:37:52-03:00",
+    "link": "https://www.facebook.com/reel/40898427893138358",
+    "media_id": "40898427893138358"
+  },
+  "2027-01-01/evangelho/reels": {
+    "em": "2027-01-01T00:37:44-03:00",
+    "link": "https://www.instagram.com/reel/Dho2ikEgXvB/",
+    "media_id": "18386162041245448"
+  },
+  "2027-01-01/leitura1/fb-reels": {
+    "em": "2027-01-01T00:08:06-03:00",
+    "link": "https://www.facebook.com/reel/4747304358923260",
+    "media_id": "4747304358923260"
+  },
+  "2027-01-01/leitura1/reels": {
+    "em": "2027-01-01T00:07:55-03:00",
+    "link": "https://www.instagram.com/reel/DhozIQQhW3D/",
+    "media_id": "18105794435552868"
+  },
+  "2027-01-01/leitura2/fb-reels": {
+    "em": "2027-01-01T00:22:35-03:00",
+    "link": "https://www.facebook.com/reel/1189568937303307",
+    "media_id": "1189568937303307"
+  },
+  "2027-01-01/leitura2/reels": {
+    "em": "2027-01-01T00:22:26-03:00",
+    "link": "https://www.instagram.com/reel/Dho0ywsv8fl/",
+    "media_id": "18658058968024717"
   }
 }
